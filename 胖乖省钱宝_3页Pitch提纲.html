@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胖乖省钱宝 · 3 页 Pitch Deck 提纲</title>
+<style>
+  :root {
+    --deep-sea: #023E8A;
+    --ocean: #0077B6;
+    --aqua: #00B4D8;
+    --foam: #90E0EF;
+    --shell: #CAF0F8;
+    --fish-yellow: #FFD60A;
+    --coral: #FF6B6B;
+    --kelp: #06D6A0;
+    --bg: #F4F8FB;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --line: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #DBF1FF 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, #E5F8F0 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 56px 32px 80px;
+  }
+  .doc-header {
+    max-width: 1200px;
+    margin: 0 auto 36px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .doc-title h1 {
+    font-size: 30px; letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .doc-title .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+  .doc-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .tag.primary { background: var(--deep-sea); color: #fff; border-color: var(--deep-sea); }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* Slide */
+  .slide {
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    padding: 0;
+    margin-bottom: 32px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px -16px rgba(2,62,138,0.18);
+  }
+  .slide-head {
+    padding: 24px 30px;
+    background: linear-gradient(95deg, var(--deep-sea), var(--ocean), var(--aqua));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .slide-num {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800;
+    backdrop-filter: blur(6px);
+  }
+  .slide-head .label { font-size: 11px; opacity: 0.8; letter-spacing: 1px; text-transform: uppercase; }
+  .slide-head h2 {
+    font-size: 22px; font-weight: 800; margin-top: 2px;
+    letter-spacing: -0.5px;
+  }
+  .slide-head .timer {
+    margin-left: auto;
+    background: rgba(255,255,255,0.18);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+  }
+
+  .slide-body {
+    padding: 28px 30px 30px;
+  }
+
+  /* Slide 1 — Hero */
+  .hero-headline {
+    font-size: 26px; font-weight: 900;
+    line-height: 1.4;
+    background: linear-gradient(135deg, var(--deep-sea), var(--coral));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+  }
+  .hero-tagline {
+    font-size: 14px; color: var(--ink-2);
+    margin-bottom: 22px;
+  }
+
+  .pn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 900px) { .pn-row { grid-template-columns: 1fr; } }
+  .pn-card {
+    background: linear-gradient(160deg, #fff, #FFF8E1);
+    border: 1px solid #FFD580;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .pn-card.solve {
+    background: linear-gradient(160deg, #fff, #DCFCE7);
+    border-color: #6EE7B7;
+  }
+  .pn-card .ttl {
+    font-size: 13px; font-weight: 700;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .pn-card.problem .ttl { color: #B45309; }
+  .pn-card.solve .ttl { color: #166534; }
+  .pn-card .body {
+    font-size: 12.5px; line-height: 1.65; color: var(--ink-2);
+  }
+  .pn-card .body b { color: var(--ink); }
+
+  .demo-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .demo-row { grid-template-columns: 1fr; } }
+  .demo-quote {
+    background: linear-gradient(160deg, var(--deep-sea), var(--ocean));
+    border-radius: 14px;
+    padding: 18px;
+    color: #fff;
+  }
+  .demo-quote .q-ttl { font-size: 11px; opacity: 0.7; margin-bottom: 8px; letter-spacing: 1px; }
+  .demo-quote .q-body { font-size: 14px; line-height: 1.7; font-weight: 600; }
+  .demo-quote .q-body b { color: var(--fish-yellow); }
+  .demo-cta {
+    background: linear-gradient(135deg, var(--fish-yellow), #FFB703);
+    color: #78350F;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .demo-cta .lbl { font-size: 11px; opacity: 0.85; }
+  .demo-cta .num { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; margin-top: 4px; }
+  .demo-cta .sub { font-size: 12px; margin-top: 6px; line-height: 1.5; }
+
+  .speaker-notes {
+    margin-top: 18px;
+    background: #F4F8FB;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .speaker-notes .lbl {
+    font-size: 10px; font-weight: 700;
+    color: var(--deep-sea); letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .speaker-notes b { color: var(--ink); }
+
+  /* Slide 2 — Market & Model */
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .three-col { grid-template-columns: 1fr; } }
+  .col-card {
+    background: linear-gradient(160deg, #fff, #F4F8FB);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .col-card .ico {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .col-card h4 {
+    font-size: 13px; font-weight: 700; margin-bottom: 4px;
+  }
+  .col-card .meta {
+    font-size: 11px; color: var(--ink-3); margin-bottom: 10px;
+  }
+  .col-card ul { list-style: none; }
+  .col-card li {
+    font-size: 12px; color: var(--ink-2); line-height: 1.6;
+    padding: 3px 0;
+    position: relative;
+    padding-left: 14px;
+  }
+  .col-card li::before {
+    content: "▸";
+    position: absolute; left: 0; color: var(--aqua); font-size: 11px;
+  }
+  .col-card li b { color: var(--ink); }
+
+  .num-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+  @media (max-width: 900px) { .num-strip { grid-template-columns: repeat(2, 1fr); } }
+  .num-cell {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .num-cell .v {
+    font-size: 22px; font-weight: 800;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .num-cell .l { font-size: 10.5px; color: var(--ink-3); margin-top: 4px; }
+
+  /* Slide 3 — Team & Ask */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    position: relative;
+  }
+  @media (max-width: 900px) { .roadmap { grid-template-columns: 1fr; } }
+  .phase {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    position: relative;
+  }
+  .phase.p1 { border-color: var(--kelp); }
+  .phase.p2 { border-color: var(--fish-yellow); }
+  .phase.p3 { border-color: var(--coral); }
+  .phase .pl {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .phase.p1 .pl { background: #DCFCE7; color: #166534; }
+  .phase.p2 .pl { background: #FEF3C7; color: #B45309; }
+  .phase.p3 .pl { background: #FEE2E2; color: #B91C1C; }
+  .phase h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .phase .when { font-size: 11px; color: var(--ink-3); margin-bottom: 8px; }
+  .phase ul { list-style: none; }
+  .phase li {
+    font-size: 12px; color: var(--ink-2); line-height: 1.55;
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+  .phase li::before { content: "•"; position: absolute; left: 4px; color: var(--ink-3); }
+
+  .ask-box {
+    margin-top: 22px;
+    background: linear-gradient(95deg, var(--deep-sea), var(--ocean));
+    color: #fff;
+    border-radius: 16px;
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .ask-box { grid-template-columns: 1fr; } }
+  .ask-box .ask-num {
+    font-size: 38px; font-weight: 900;
+    letter-spacing: -1px;
+  }
+  .ask-box .ask-num small {
+    font-size: 14px; font-weight: 600; opacity: 0.85; margin-left: 4px;
+  }
+  .ask-box .ask-label {
+    font-size: 12px; opacity: 0.8; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ask-box .use-list {
+    font-size: 13px; line-height: 1.8;
+  }
+  .ask-box .use-list li {
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+  }
+  .ask-box .use-list li::before {
+    content: "▸"; position: absolute; left: 0; color: var(--fish-yellow);
+  }
+  .ask-box .use-list b { color: var(--fish-yellow); }
+
+  .team-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 900px) { .team-row { grid-template-columns: 1fr; } }
+  .team-card {
+    background: #F4F8FB;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .team-card .role { font-size: 11px; color: var(--ink-3); }
+  .team-card .name { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .team-card .bio { font-size: 11.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.55; }
+
+  .footer {
+    text-align: center; font-size: 12px; color: var(--ink-3); margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-title">
+    <h1>3 页 Pitch Deck 提纲</h1>
+    <div class="subtitle">胖乖省钱宝 · 5 分钟讲完"问题 / 模式 / 团队 + 钱"</div>
+  </div>
+  <div class="doc-meta">
+    <span class="tag primary">Pitch v1.0</span>
+    <span class="tag">3 Slides · 5 min</span>
+    <span class="tag">2026-05-04</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ========== SLIDE 1: Problem & Solution ========== -->
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-num">1</div>
+      <div>
+        <div class="label">Slide 1 · Hook</div>
+        <h2>问题与解法 · 让 Agent 替学生跑腿</h2>
+      </div>
+      <div class="timer">⏱ 90 秒</div>
+    </div>
+    <div class="slide-body">
+      <div class="hero-headline">
+        2500 万大学生每天花 <span style="color:var(--coral);">2 小时</span><br>
+        在抢券 / 填表 / 抢课 — 我们让 Agent 全自动搞定。
+      </div>
+      <div class="hero-tagline">
+        胖乖省钱宝 = OpenClaw Agent + 校园场景知识 + 隐私级本地档案馆。
+      </div>
+
+      <div class="pn-row">
+        <div class="pn-card problem">
+          <div class="ttl">😵 痛点 1 · 信息差</div>
+          <div class="body">校园 100 米隐藏券、断电预警、宿管通知 — <b>大厂 App 看不到</b>。</div>
+        </div>
+        <div class="pn-card problem">
+          <div class="ttl">😵 痛点 2 · 操作累</div>
+          <div class="body">办张校园卡要填 15 项表单、跳转 8 个页面 — <b>行业完成率仅 0.8%</b>。</div>
+        </div>
+        <div class="pn-card solve">
+          <div class="ttl">✨ 解法 · 替你做</div>
+          <div class="body">胖乖在<b>本地终端</b>模拟点击：领券 / 填表 / 抢课，全自动 10 秒完成。</div>
+        </div>
+      </div>
+
+      <div class="demo-row">
+        <div class="demo-quote">
+          <div class="q-ttl">DEMO 一句话</div>
+          <div class="q-body">
+            "打开胖乖，点一下"一键挖券"，30 秒后弹窗：<br>
+            <b>胖乖已为你节省 ¥34.6 — 已存进鱼篓 🐟</b>"
+          </div>
+        </div>
+        <div class="demo-cta">
+          <div class="lbl">办卡转化率</div>
+          <div class="num">6.7%<small> /单</small></div>
+          <div class="sub">行业基准 0.8% · <b>8× 提升</b></div>
+        </div>
+      </div>
+
+      <div class="speaker-notes">
+        <div class="lbl">Speaker Notes</div>
+        开场抓注意力靠对比："你刚才打开美团领券花了 3 分钟，胖乖只要 8 秒。"
+        然后亮出 <b>10 秒办卡 = 8× 转化率</b>这个数字 — 这是整个故事的钩子。
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SLIDE 2: Market, Model, Moat ========== -->
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-num">2</div>
+      <div>
+        <div class="label">Slide 2 · Why we win</div>
+        <h2>市场、商业模式、护城河</h2>
+      </div>
+      <div class="timer">⏱ 120 秒</div>
+    </div>
+    <div class="slide-body">
+      <div class="three-col">
+        <div class="col-card">
+          <div class="ico">📏</div>
+          <h4>市场 · TAM / SAM / SOM</h4>
+          <div class="meta">校园生活服务赛道</div>
+          <ul>
+            <li><b>TAM：</b>2500 万在校生 × ¥80 月度可支配 = <b>¥240 亿/年</b></li>
+            <li><b>SAM：</b>聚焦头部 2000 高校生活服务 ¥60 亿</li>
+            <li><b>SOM：</b>3 年达到 5% 渗透 = <b>¥3 亿 GMV</b></li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <div class="ico">💰</div>
+          <h4>商业模式 · 4 条腿</h4>
+          <div class="meta">CPS + CPA + 分账 + 数据</div>
+          <ul>
+            <li><b>CPA 拉新（45%）：</b>运营商学生卡 ¥58/单</li>
+            <li><b>CPS 佣金（30%）：</b>外卖 / 电商核销返佣</li>
+            <li><b>Agent 技能分账（15%）：</b>开发者脚本抽佣</li>
+            <li><b>数据服务（10%）：</b>校园消费画像</li>
+          </ul>
+        </div>
+        <div class="col-card">
+          <div class="ico">🏰</div>
+          <h4>护城河 · 4 层壁垒</h4>
+          <div class="meta">为什么大厂做不了</div>
+          <ul>
+            <li><b>OpenClaw：</b>本地执行 防封号 难复制</li>
+            <li><b>加密档案馆：</b>切换成本极高 真护城河</li>
+            <li><b>校园密度：</b>食堂级数据 大厂拿不到</li>
+            <li><b>脚本经济：</b>App Store 式生态飞轮</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="num-strip">
+        <div class="num-cell">
+          <div class="v">¥3.9</div>
+          <div class="l">单 DAU 月 ARPU<br>(行业 5.6×)</div>
+        </div>
+        <div class="num-cell">
+          <div class="v">69%</div>
+          <div class="l">毛利率<br>本地执行成本优势</div>
+        </div>
+        <div class="num-cell">
+          <div class="v">2.4 月</div>
+          <div class="l">CAC 回本周期<br>地推 + KOC 模型</div>
+        </div>
+        <div class="num-cell">
+          <div class="v">¥0.3</div>
+          <div class="l">单用户服务器月成本<br>(云端 Agent 1/10)</div>
+        </div>
+      </div>
+
+      <div class="speaker-notes">
+        <div class="lbl">Speaker Notes</div>
+        三段式打节奏：<b>市场够大 → 模式够多 → 壁垒够深</b>。重点强调"为什么大厂做不了" —
+        美团不会让 Agent 帮用户跳到饿了么；这种<b>跨平台中立性</b>正是胖乖的位置。
+        最后用 4 个数字钉住经济模型：ARPU / 毛利 / 回本 / 成本。
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SLIDE 3: Team, Roadmap, Ask ========== -->
+  <div class="slide">
+    <div class="slide-head">
+      <div class="slide-num">3</div>
+      <div>
+        <div class="label">Slide 3 · Team & Ask</div>
+        <h2>团队、路线图与融资需求</h2>
+      </div>
+      <div class="timer">⏱ 90 秒</div>
+    </div>
+    <div class="slide-body">
+
+      <h3 style="font-size:14px; font-weight:700; margin-bottom:10px; color:var(--deep-sea);">👥 创始团队</h3>
+      <div class="team-row">
+        <div class="team-card">
+          <div class="role">CEO · 战略 + 资源</div>
+          <div class="name">[ 待补充 ]</div>
+          <div class="bio">[ 履历亮点：教育/校园生态/连续创业经验 ]</div>
+        </div>
+        <div class="team-card">
+          <div class="role">CTO · OpenClaw</div>
+          <div class="name">[ 待补充 ]</div>
+          <div class="bio">[ 履历亮点：自动化 / 反爬 / 大模型 Agent 工程化 ]</div>
+        </div>
+        <div class="team-card">
+          <div class="role">COO · 校园地推</div>
+          <div class="name">[ 待补充 ]</div>
+          <div class="bio">[ 履历亮点：校园市场负责人 / KOC 网络 ]</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:14px; font-weight:700; margin:18px 0 10px; color:var(--deep-sea);">🗺 18 个月路线图</h3>
+      <div class="roadmap">
+        <div class="phase p1">
+          <span class="pl">Phase 1 · MVP</span>
+          <h4>外卖一键挖券</h4>
+          <div class="when">2026 Q2 – Q3 · 6 个月</div>
+          <ul>
+            <li>试点沧州交院 1500 用户</li>
+            <li>D7 留存 ≥ 35%</li>
+            <li>Agent 成功率 ≥ 92%</li>
+            <li>跑通单校经济模型</li>
+          </ul>
+        </div>
+        <div class="phase p2">
+          <span class="pl">Phase 2 · Growth</span>
+          <h4>档案馆 + 办卡变现</h4>
+          <div class="when">2026 Q4 – 2027 Q1 · 6 个月</div>
+          <ul>
+            <li>扩展至 10 校 5 万 DAU</li>
+            <li>办卡转化率达到 6.7%</li>
+            <li>月营收破 100 万</li>
+            <li>启动 Pre-A 轮</li>
+          </ul>
+        </div>
+        <div class="phase p3">
+          <span class="pl">Phase 3 · Scale</span>
+          <h4>全国铺开 + 脚本平台</h4>
+          <div class="when">2027 Q2 – Q4 · 6 个月</div>
+          <ul>
+            <li>覆盖 100+ 高校 50 万 DAU</li>
+            <li>开放学生开发者脚本平台</li>
+            <li>毕业延伸：职场新人版</li>
+            <li>全年 GMV 1 亿</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ask-box">
+        <div>
+          <div class="ask-label">本轮融资需求</div>
+          <div class="ask-num">¥1500w<small> 天使轮</small></div>
+          <div style="font-size:12px; opacity:0.8; margin-top:4px;">出让 12% · 估值 ¥1.25 亿</div>
+        </div>
+        <div>
+          <div class="ask-label">资金用途</div>
+          <ul class="use-list">
+            <li><b>40%</b> · OpenClaw 引擎研发 + 风控对抗</li>
+            <li><b>30%</b> · 试点高校地推 + KOC 网络搭建</li>
+            <li><b>20%</b> · 用户激励 + 鱼篓奖励池</li>
+            <li><b>10%</b> · 团队扩张 + 法务合规</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="speaker-notes">
+        <div class="lbl">Speaker Notes</div>
+        收尾节奏要快：<b>团队 → 路线 → 钱</b>。三段路线图最有说服力的是
+        <b>"先在 1 校跑通经济模型"</b>—— 这告诉投资人钱不会乱花。
+        融资数字本身要锚定下一轮估值（Phase 2 末进 Pre-A 时估值 ¥3-5 亿目标）。
+        最后留 30 秒给 Q&A 缓冲。
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">胖乖省钱宝 · Pitch Deck Outline · 2026 © Pangguai</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胖乖省钱宝 · 商业模式画布 BMC</title>
+<style>
+  :root {
+    --deep-sea: #023E8A;
+    --ocean: #0077B6;
+    --aqua: #00B4D8;
+    --foam: #90E0EF;
+    --shell: #CAF0F8;
+    --fish-yellow: #FFD60A;
+    --coral: #FF6B6B;
+    --kelp: #06D6A0;
+    --bg: #F4F8FB;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --line: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #DBF1FF 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, #E5F8F0 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 56px 32px 80px;
+  }
+  .doc-header {
+    max-width: 1400px;
+    margin: 0 auto 36px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .doc-title h1 {
+    font-size: 30px; letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .doc-title .subtitle { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+  .doc-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .tag.primary { background: var(--deep-sea); color: #fff; border-color: var(--deep-sea); }
+
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  /* BMC Grid */
+  .bmc {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 12px;
+    grid-template-areas:
+      "kp kp ka ka vp vp vp cr cr cs"
+      "kp kp kr kr vp vp vp ch ch cs"
+      "cost cost cost cost cost rev rev rev rev rev";
+  }
+  @media (max-width: 1100px) {
+    .bmc {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "kp ka"
+        "kr vp"
+        "cr ch"
+        "cs cs"
+        "cost cost"
+        "rev rev";
+    }
+  }
+
+  .block {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s;
+  }
+  .block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -8px rgba(2,62,138,0.15);
+  }
+  .block .head {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .block .ico {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    background: var(--shell); color: var(--deep-sea);
+    flex-shrink: 0;
+  }
+  .block h3 {
+    font-size: 13px; font-weight: 700; color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+  .block h3 small {
+    font-size: 10px; color: var(--ink-3); font-weight: 500;
+    margin-left: 4px; letter-spacing: 0;
+  }
+  .block ul { list-style: none; flex: 1; }
+  .block li {
+    font-size: 12px; color: var(--ink-2); line-height: 1.55;
+    padding: 4px 0;
+    position: relative;
+    padding-left: 14px;
+  }
+  .block li::before {
+    content: "▸";
+    position: absolute; left: 0;
+    color: var(--aqua);
+    font-size: 11px;
+  }
+  .block li b { color: var(--ink); font-weight: 700; }
+
+  /* Area placement */
+  .b-kp { grid-area: kp; background: linear-gradient(160deg, #fff, #F0F9FF); }
+  .b-ka { grid-area: ka; background: linear-gradient(160deg, #fff, #F0FDF4); }
+  .b-kr { grid-area: kr; background: linear-gradient(160deg, #fff, #FEF3C7); }
+  .b-vp {
+    grid-area: vp;
+    background: linear-gradient(160deg, var(--deep-sea), var(--ocean));
+    color: #fff;
+    border: none;
+  }
+  .b-vp h3, .b-vp h3 small { color: #fff; }
+  .b-vp .ico { background: rgba(255,255,255,0.2); color: #fff; }
+  .b-vp li { color: rgba(255,255,255,0.9); }
+  .b-vp li b { color: #fff; }
+  .b-vp li::before { color: var(--fish-yellow); }
+  .b-cr { grid-area: cr; background: linear-gradient(160deg, #fff, #FCE7F3); }
+  .b-ch { grid-area: ch; background: linear-gradient(160deg, #fff, #DBF4FF); }
+  .b-cs {
+    grid-area: cs;
+    background: linear-gradient(180deg, #06D6A0 0%, #0AAB85 100%);
+    color: #fff;
+    border: none;
+  }
+  .b-cs h3, .b-cs h3 small { color: #fff; }
+  .b-cs .ico { background: rgba(255,255,255,0.2); color: #fff; }
+  .b-cs li { color: rgba(255,255,255,0.9); }
+  .b-cs li b { color: #fff; }
+  .b-cs li::before { color: #fff; }
+
+  .b-cost { grid-area: cost; background: linear-gradient(180deg, #fff, #FEF2F2); border-color: #FCA5A5; }
+  .b-rev { grid-area: rev; background: linear-gradient(180deg, #fff, #FEF3C7); border-color: #FBBF24; }
+  .b-cost .ico { background: #FEE2E2; color: #B91C1C; }
+  .b-rev .ico { background: #FFE8B8; color: #B45309; }
+
+  .horizon {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .horizon .h-item {
+    background: rgba(255,255,255,0.7);
+    border: 1px dashed rgba(0,0,0,0.08);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .horizon .h-item b { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+  .horizon .h-item .pct {
+    display: block; margin-top: 4px;
+    font-size: 11px; font-weight: 700;
+    color: #B45309;
+  }
+  .horizon-note {
+    font-size: 11px; color: var(--ink-3);
+    margin-top: 6px; line-height: 1.6;
+  }
+
+  /* Numbers Row */
+  .numbers-row {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .numbers-row { grid-template-columns: repeat(2, 1fr); } }
+  .num-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .num-card .lbl { font-size: 11px; color: var(--ink-3); }
+  .num-card .val {
+    font-size: 22px; font-weight: 800; margin-top: 4px;
+    color: var(--deep-sea); letter-spacing: -0.5px;
+  }
+  .num-card .delta { font-size: 11px; margin-top: 2px; color: var(--ink-2); }
+
+  .legend-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 26px;
+    border: 1px solid var(--line);
+    margin-top: 28px;
+  }
+  .legend-card h2 {
+    font-size: 17px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .legend-card p {
+    font-size: 13px; color: var(--ink-2); line-height: 1.7;
+  }
+  .legend-card p b { color: var(--deep-sea); }
+
+  .footer {
+    text-align: center; font-size: 12px; color: var(--ink-3); margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-title">
+    <h1>商业模式画布 BMC</h1>
+    <div class="subtitle">胖乖省钱宝 · 9 大模块一图看懂"赚谁的钱、花谁的钱、靠谁干活"</div>
+  </div>
+  <div class="doc-meta">
+    <span class="tag primary">BMC v1.0</span>
+    <span class="tag">Osterwalder Format</span>
+    <span class="tag">2026-05-04</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="bmc">
+
+    <!-- Key Partners -->
+    <div class="block b-kp">
+      <div class="head"><div class="ico">🤝</div><h3>关键合作伙伴 <small>KP</small></h3></div>
+      <ul>
+        <li><b>互联网平台：</b>美团 / 饿了么 / 闲鱼（CPS 合作）</li>
+        <li><b>三大运营商：</b>移动 / 联通 / 电信（学生卡 CPA）</li>
+        <li><b>试点高校：</b>沧州交院、齐鲁工大、湖南师大（落地资源）</li>
+        <li><b>校园合作社：</b>校园墙站长、宿管系统、学生会</li>
+        <li><b>学生开发者：</b>抢课 / 四六级脚本提供方</li>
+        <li><b>云 / 安全服务：</b>本地 OpenClaw 引擎托管</li>
+      </ul>
+    </div>
+
+    <!-- Key Activities -->
+    <div class="block b-ka">
+      <div class="head"><div class="ico">⚡️</div><h3>关键业务 <small>KA</small></h3></div>
+      <ul>
+        <li><b>OpenClaw 脚本研发</b>：跨 App 自动化模拟点击</li>
+        <li><b>校内场景沉淀</b>：食堂 / 宿舍 / 校园墙数据化</li>
+        <li><b>风控对抗</b>：反检测、节奏拟人、账号保护</li>
+        <li><b>BD 拉商</b>：联运营商 / 商家洽谈分账</li>
+        <li><b>胖乖 IP 运营</b>：表情包、勋章墙、社群</li>
+      </ul>
+    </div>
+
+    <!-- Key Resources -->
+    <div class="block b-kr">
+      <div class="head"><div class="ico">💎</div><h3>核心资源 <small>KR</small></h3></div>
+      <ul>
+        <li><b>OpenClaw 技术栈</b>：自研 Computer Use 引擎</li>
+        <li><b>胖乖加密档案馆</b>：本地沙箱专利 / 著作权</li>
+        <li><b>校园 KOC 网络</b>：每校 2–3 名学生大使</li>
+        <li><b>胖乖 IP 资产</b>：3D 企鹅形象 + 表情包矩阵</li>
+        <li><b>用户画像数据</b>：精准消费/地理/兴趣</li>
+      </ul>
+    </div>
+
+    <!-- Value Proposition -->
+    <div class="block b-vp">
+      <div class="head"><div class="ico">🐧</div><h3>价值主张 <small>VP</small></h3></div>
+      <ul>
+        <li><b>对学生：</b>"替你省时间 + 省金钱 + 赚零花" — 不再手动跳券、填表、抢课</li>
+        <li><b>10 秒办卡：</b>办卡转化率比行业基准高 <b>8 倍</b>（0.8% → 6.7%）</li>
+        <li><b>本地隐私沙箱：</b>身份证 / 地址明文不上云，胖乖团队也看不到</li>
+        <li><b>毫秒级抢课</b>：选修 / 演唱会 / 琴房无人能抢得过</li>
+        <li><b>对商家：</b>高转化分发渠道（不是套利羊毛工具），单次拉新成本下降 30%</li>
+        <li><b>对学校：</b>校园生态合作伙伴，沉淀本地服务资产</li>
+      </ul>
+    </div>
+
+    <!-- Customer Relationships -->
+    <div class="block b-cr">
+      <div class="head"><div class="ico">💬</div><h3>客户关系 <small>CR</small></h3></div>
+      <ul>
+        <li><b>陪伴式 IP：</b>胖乖人格化 — 推眼镜 / 潜水反馈</li>
+        <li><b>每日打卡式：</b>雷达扫描培养习惯</li>
+        <li><b>社交化：</b>勋章墙 / 鱼篓 / 体力交易</li>
+        <li><b>校园社群：</b>每校大使 + 校园群运营</li>
+      </ul>
+    </div>
+
+    <!-- Channels -->
+    <div class="block b-ch">
+      <div class="head"><div class="ico">📡</div><h3>渠道 <small>CH</small></h3></div>
+      <ul>
+        <li><b>试点高校地推</b>：宿舍楼下 + 校园集市</li>
+        <li><b>校园墙 / 校园 KOC</b>：精准本地分发</li>
+        <li><b>抖音 / 小红书 IP 内容</b>：胖乖企鹅萌系</li>
+        <li><b>裂变分享</b>：鱼篓晒图 + 群分享 +20 鱼饼</li>
+      </ul>
+    </div>
+
+    <!-- Customer Segments -->
+    <div class="block b-cs">
+      <div class="head"><div class="ico">🎓</div><h3>目标客户 <small>CS</small></h3></div>
+      <ul>
+        <li><b>核心：</b>2500 万+ 全国大学生</li>
+        <li><b>试点：</b>沧州交院 / 齐鲁工大 / 湖南师大</li>
+        <li><b>分层：</b>省钱党 · 焦虑党 · 薅毛党</li>
+        <li><b>毕业延伸：</b>职场新人 (信用卡 / 租房)</li>
+        <li><b>To B：</b>运营商 / 校园商家 / 演出方</li>
+      </ul>
+    </div>
+
+    <!-- Cost Structure -->
+    <div class="block b-cost">
+      <div class="head"><div class="ico">💸</div><h3>成本结构 <small>C$</small></h3></div>
+      <div class="horizon">
+        <div class="h-item">
+          <b>研发（最大）</b>
+          OpenClaw 引擎、风控对抗、脚本库
+          <span class="pct">≈ 45%</span>
+        </div>
+        <div class="h-item">
+          <b>BD / 校园地推</b>
+          学生大使补贴、试点活动
+          <span class="pct">≈ 25%</span>
+        </div>
+        <div class="h-item">
+          <b>用户激励</b>
+          鱼饼 / 鱼干 / 提现
+          <span class="pct">≈ 15%</span>
+        </div>
+        <div class="h-item">
+          <b>服务器 / 风控 / 合规</b>
+          本地执行天然低，主要花在数据安全
+          <span class="pct">≈ 15%</span>
+        </div>
+      </div>
+      <div class="horizon-note">
+        💡 <b>结构性优势：</b>OpenClaw 在用户本地终端执行，单用户服务器成本仅约 ¥0.3 / 月，远低于"云端 Agent"型对手。
+      </div>
+    </div>
+
+    <!-- Revenue Streams -->
+    <div class="block b-rev">
+      <div class="head"><div class="ico">💰</div><h3>收入来源 <small>R$</small></h3></div>
+      <div class="horizon">
+        <div class="h-item">
+          <b>CPA 拉新（最大）</b>
+          运营商学生卡：¥58/单<br>
+          App 下载：¥3–8/单
+          <span class="pct">≈ 45%</span>
+        </div>
+        <div class="h-item">
+          <b>CPS 佣金</b>
+          外卖 / 电商核销返佣
+          <span class="pct">≈ 30%</span>
+        </div>
+        <div class="h-item">
+          <b>Agent 技能分账</b>
+          学生开发者脚本平台抽佣
+          <span class="pct">≈ 15%</span>
+        </div>
+        <div class="h-item">
+          <b>数据 / 增值服务</b>
+          校园消费画像 / 体力交易抽佣
+          <span class="pct">≈ 10%</span>
+        </div>
+      </div>
+      <div class="horizon-note">
+        💡 <b>单 DAU 价值：</b>≈ ¥3.9 / 月（CPA 主导），是行业平均水平的 4–6 倍。
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Numbers row -->
+  <div class="numbers-row">
+    <div class="num-card">
+      <div class="lbl">单 DAU 月收入 ARPU</div>
+      <div class="val">¥3.9</div>
+      <div class="delta">行业 ¥0.7（5.6×）</div>
+    </div>
+    <div class="num-card">
+      <div class="lbl">单 DAU 月成本</div>
+      <div class="val">¥1.2</div>
+      <div class="delta">本地执行成本优势</div>
+    </div>
+    <div class="num-card">
+      <div class="lbl">单 DAU 月毛利</div>
+      <div class="val" style="color:var(--kelp);">¥2.7</div>
+      <div class="delta">毛利率 ≈ 69%</div>
+    </div>
+    <div class="num-card">
+      <div class="lbl">CAC 回本周期</div>
+      <div class="val">2.4 月</div>
+      <div class="delta">CAC ≈ ¥6.5（地推 + KOC）</div>
+    </div>
+  </div>
+
+  <!-- 飞轮 -->
+  <div class="legend-card">
+    <h2>🌊 商业飞轮（核心闭环）</h2>
+    <p>
+      <b>更多学生</b> → 雷达数据更精准 / 校内本地知识更深 → <b>胖乖代办成功率更高</b> →
+      办卡 / CPS 转化率提升 → <b>商家愿意给更高分账</b> → 用户得到更多奖励 →
+      <b>勋章墙裂变</b> → 拉来更多学生。
+    </p>
+    <p style="margin-top:10px;">
+      飞轮的<b>启动门槛是单校密度</b>——只有沧州交院 ≥ 1500 人激活，本地隐藏券池和"校内 100 米信息"才有意义。
+      所以 Phase 1 不追求多校扩张，而是把 1 个校做穿。
+    </p>
+  </div>
+
+  <div class="footer">胖乖省钱宝 · Business Model Canvas · 2026 © Pangguai</div>
+
+</div>
+
+</body>
+</html>

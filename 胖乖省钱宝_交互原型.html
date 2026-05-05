@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胖乖省钱宝 · 交互原型图 v1.0</title>
+<style>
+  :root {
+    --deep-sea: #023E8A;
+    --ocean: #0077B6;
+    --aqua: #00B4D8;
+    --foam: #90E0EF;
+    --shell: #CAF0F8;
+    --fish-yellow: #FFD60A;
+    --coral: #FF6B6B;
+    --kelp: #06D6A0;
+    --bg: #F4F8FB;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --line: #E2E8F0;
+    --card: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #DBF1FF 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, #E5F8F0 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 56px 32px 80px;
+  }
+
+  .doc-header {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .doc-title h1 {
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .doc-title .subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .doc-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .tag.primary { background: var(--deep-sea); color: #fff; border-color: var(--deep-sea); }
+
+  .stage {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 36px 28px;
+    justify-items: center;
+  }
+
+  .frame-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .frame-label {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .frame-label strong {
+    display: block;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  /* iPhone frame */
+  .phone {
+    width: 340px;
+    height: 720px;
+    background: #0B1220;
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow:
+      0 30px 60px -20px rgba(2, 62, 138, 0.35),
+      0 8px 18px -8px rgba(0,0,0,0.2),
+      inset 0 0 0 1.5px rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .notch {
+    position: absolute;
+    top: 14px; left: 50%;
+    transform: translateX(-50%);
+    width: 110px; height: 26px;
+    background: #0B1220;
+    border-radius: 16px;
+    z-index: 50;
+  }
+  .status-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 22px 6px;
+    font-size: 12px; font-weight: 600;
+    color: var(--ink);
+  }
+  .status-icons { display: flex; gap: 5px; align-items: center; }
+  .status-icons span { display: inline-block; }
+
+  .scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 80px;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  .tabbar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #fff;
+    border-top: 1px solid var(--line);
+    padding: 8px 6px 14px;
+  }
+  .tabbar .item {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10px; color: var(--ink-3);
+  }
+  .tabbar .item .dot {
+    width: 22px; height: 22px; border-radius: 7px;
+    background: #EEF2F7;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .tabbar .item.active { color: var(--deep-sea); font-weight: 600; }
+  .tabbar .item.active .dot {
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    box-shadow: 0 4px 10px -2px rgba(0, 119, 182, 0.5);
+  }
+
+  /* === Common modules === */
+  .hero {
+    padding: 16px 18px 22px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(180px 110px at 85% 15%, rgba(255,255,255,0.18), transparent 70%),
+      linear-gradient(140deg, var(--deep-sea), var(--ocean) 55%, var(--aqua));
+    z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .hero-greeting { font-size: 13px; opacity: 0.85; }
+  .hero-name { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .coin {
+    background: rgba(255,255,255,0.18);
+    padding: 6px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  .pangguai {
+    margin: 14px 0 6px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 18px;
+    padding: 14px 14px 14px 70px;
+    position: relative;
+    backdrop-filter: blur(6px);
+  }
+  .pangguai .avatar {
+    position: absolute;
+    left: 10px; top: 50%; transform: translateY(-50%);
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #fff, #CAF0F8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  }
+  .pangguai .speech-title {
+    font-size: 12px; opacity: 0.8; margin-bottom: 2px;
+  }
+  .pangguai .speech-msg {
+    font-size: 14px; font-weight: 600; line-height: 1.45;
+  }
+
+  .quick-actions {
+    margin-top: 12px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .qa-item {
+    background: rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 10px 4px;
+    text-align: center;
+    font-size: 11px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .qa-item .ico { font-size: 18px; display: block; margin-bottom: 2px; }
+
+  .section {
+    padding: 18px 18px 6px;
+  }
+  .section-title {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .section-title h3 {
+    font-size: 15px; font-weight: 700; letter-spacing: -0.2px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-title .pulse {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--coral);
+    box-shadow: 0 0 0 0 rgba(255,107,107,0.5);
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,107,107,0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(255,107,107,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,107,107,0); }
+  }
+  .section-title .more { font-size: 12px; color: var(--ink-3); }
+
+  /* Coupon Card */
+  .coupon-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .coupon-card::after {
+    content: "";
+    position: absolute; top: 0; bottom: 0;
+    left: 80px;
+    border-left: 1.5px dashed #DCE4EC;
+  }
+  .coupon-card .merchant {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFF1B8, #FFD60A);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .coupon-card .merchant.b1 { background: linear-gradient(135deg, #FFD6E0, #FF6B6B); }
+  .coupon-card .merchant.b2 { background: linear-gradient(135deg, #C6F6D5, #06D6A0); }
+  .coupon-card .info { flex: 1; min-width: 0; padding-left: 8px; }
+  .coupon-card .name { font-size: 14px; font-weight: 600; }
+  .coupon-card .desc { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+  .coupon-card .tag-row { display: flex; gap: 4px; margin-top: 6px; }
+  .mini-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #FFF7E6;
+    color: #B45309;
+    font-weight: 600;
+  }
+  .mini-tag.hot { background: #FEE2E2; color: #B91C1C; }
+  .mini-tag.agent { background: #DBF4FF; color: var(--ocean); }
+  .coupon-card .action {
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 999px;
+    box-shadow: 0 6px 14px -4px rgba(0,119,182,0.5);
+    flex-shrink: 0;
+  }
+
+  /* Alert Banner */
+  .alert-banner {
+    margin: 12px 18px 0;
+    background: linear-gradient(95deg, #FFF7E6, #FFE8B8);
+    border: 1px solid #FFD580;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px;
+  }
+  .alert-banner .ico { font-size: 22px; }
+  .alert-banner .txt { flex: 1; }
+  .alert-banner .txt b { color: #B45309; }
+  .alert-banner .btn {
+    background: #B45309; color: #fff;
+    font-size: 11px; font-weight: 600;
+    padding: 6px 10px; border-radius: 999px;
+  }
+
+  /* === Frame 2: Agent working === */
+  .agent-work {
+    background:
+      radial-gradient(400px 200px at 50% 0%, rgba(0,180,216,0.25), transparent 60%),
+      linear-gradient(180deg, #001D3D, #023E8A 60%, #0077B6);
+    color: #fff;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .agent-work::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(2px 2px at 70% 50%, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 85% 20%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 15% 65%, rgba(255,255,255,0.3), transparent);
+    animation: bubble 6s linear infinite;
+  }
+  @keyframes bubble {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-30px); }
+  }
+  .agent-work > * { position: relative; z-index: 1; }
+  .agent-title {
+    font-size: 18px; font-weight: 700; text-align: center;
+  }
+  .agent-subtitle {
+    font-size: 13px; opacity: 0.7; text-align: center;
+    margin-top: 4px;
+  }
+  .agent-pet {
+    margin: 28px auto 22px;
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff 0%, #CAF0F8 60%, #90E0EF 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 70px;
+    position: relative;
+    box-shadow:
+      0 0 0 8px rgba(144, 224, 239, 0.15),
+      0 0 0 22px rgba(144, 224, 239, 0.08),
+      0 0 60px rgba(0, 180, 216, 0.4);
+    animation: float 2.6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .agent-progress {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .progress-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 0;
+    font-size: 13px;
+  }
+  .progress-row .step {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .progress-row.done .step { background: var(--kelp); color: #fff; }
+  .progress-row.active .step {
+    background: var(--fish-yellow); color: var(--deep-sea);
+    box-shadow: 0 0 0 4px rgba(255,214,10,0.25);
+  }
+  .progress-row.pending .step { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.5); }
+  .progress-row.done { opacity: 0.7; }
+  .progress-row.pending { opacity: 0.45; }
+  .progress-row .label { flex: 1; }
+  .progress-row .time { font-size: 11px; opacity: 0.6; }
+  .agent-tip {
+    margin-top: 14px;
+    font-size: 12px;
+    text-align: center;
+    opacity: 0.7;
+    line-height: 1.6;
+  }
+  .agent-cancel {
+    margin-top: 14px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  /* === Frame 3: Managed Snatch === */
+  .page-header {
+    padding: 14px 18px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .page-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .page-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .icon-btn {
+    width: 32px; height: 32px;
+    background: var(--shell);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--deep-sea);
+  }
+
+  .energy-bar {
+    margin: 0 18px 14px;
+    background: linear-gradient(135deg, #023E8A, #0077B6);
+    border-radius: 16px;
+    padding: 14px;
+    color: #fff;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .energy-bar .ico {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .energy-bar .meta { flex: 1; }
+  .energy-bar .meta .label { font-size: 11px; opacity: 0.75; }
+  .energy-bar .meta .value { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .energy-bar .recharge {
+    background: var(--fish-yellow); color: var(--deep-sea);
+    font-size: 11px; font-weight: 700;
+    padding: 6px 10px; border-radius: 999px;
+  }
+
+  .task-card {
+    margin: 0 18px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+  }
+  .task-head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .task-head .icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    background: #FFF7E6;
+  }
+  .task-head .icon.b { background: #DBF4FF; }
+  .task-head .icon.c { background: #FFE4E6; }
+  .task-head .name { font-size: 14px; font-weight: 700; }
+  .task-head .status {
+    margin-left: auto;
+    font-size: 11px; font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .status.warm { background: #FEF3C7; color: #B45309; }
+  .status.run { background: #DCFCE7; color: #166534; }
+  .status.run::before {
+    content: "●";
+    margin-right: 4px;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 50% { opacity: 0.3; } }
+  .status.idle { background: #F1F5F9; color: var(--ink-3); }
+
+  .task-body {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+  .task-body .row { display: flex; justify-content: space-between; }
+  .task-body .row b { color: var(--ink); font-weight: 600; }
+
+  .task-footer {
+    display: flex; gap: 8px;
+    margin-top: 10px;
+  }
+  .task-footer .ghost {
+    flex: 1;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .task-footer .primary {
+    flex: 1;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* === Frame 4: Earn Lab === */
+  .lab-hero {
+    margin: 0 18px 14px;
+    background: linear-gradient(135deg, #06D6A0, #0AAB85);
+    border-radius: 18px;
+    padding: 16px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .lab-hero::before {
+    content: "🐟";
+    position: absolute; right: 10px; top: 14px;
+    font-size: 60px; opacity: 0.18;
+    transform: rotate(-15deg);
+  }
+  .lab-hero .label { font-size: 12px; opacity: 0.85; }
+  .lab-hero .balance {
+    font-size: 28px; font-weight: 800; margin-top: 4px;
+    letter-spacing: -0.5px;
+  }
+  .lab-hero .balance small { font-size: 13px; font-weight: 600; opacity: 0.85; margin-left: 4px; }
+  .lab-hero .actions {
+    margin-top: 10px;
+    display: flex; gap: 8px;
+  }
+  .lab-hero .pill {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .vault-banner {
+    margin: 0 18px 14px;
+    background: linear-gradient(95deg, #FFF1B8 0%, #FFD60A 100%);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex; align-items: center; gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .vault-banner .vault-ico {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .vault-banner .vault-text { flex: 1; }
+  .vault-banner .vault-text .t1 { font-size: 14px; font-weight: 700; color: #78350F; }
+  .vault-banner .vault-text .t2 { font-size: 11px; color: #92400E; margin-top: 2px; }
+  .vault-banner .arrow {
+    background: #78350F; color: #FFD60A;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+
+  .task-grid {
+    margin: 0 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .grid-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    position: relative;
+  }
+  .grid-card .reward {
+    font-size: 16px; font-weight: 700;
+    color: var(--coral);
+    letter-spacing: -0.3px;
+  }
+  .grid-card .reward small { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+  .grid-card .title { font-size: 13px; font-weight: 600; margin-top: 4px; }
+  .grid-card .desc { font-size: 11px; color: var(--ink-3); margin-top: 4px; line-height: 1.4; }
+  .grid-card .badge {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--shell); color: var(--ocean);
+    font-weight: 600;
+  }
+  .grid-card .agent-go {
+    margin-top: 8px;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    text-align: center;
+    padding: 7px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .grid-card.hi-value {
+    background: linear-gradient(160deg, #FFF7E6, #FFFBF0);
+    border-color: #FFD580;
+  }
+  .grid-card.hi-value .reward { color: #B45309; }
+
+  /* === Frame 5: Vault / Profile === */
+  .vault-page {
+    background:
+      radial-gradient(300px 200px at 50% 0, rgba(0,180,216,0.18), transparent 65%),
+      var(--bg);
+    flex: 1;
+    overflow-y: auto;
+  }
+  .vault-hero {
+    padding: 14px 18px 22px;
+    text-align: center;
+  }
+  .vault-hero .lock-ico {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    border-radius: 20px;
+    margin: 0 auto 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    color: #fff;
+    box-shadow: 0 12px 30px -8px rgba(0,119,182,0.5);
+  }
+  .vault-hero h2 { font-size: 18px; font-weight: 700; }
+  .vault-hero p { font-size: 12px; color: var(--ink-2); margin-top: 4px; line-height: 1.6; padding: 0 14px; }
+
+  .progress-ring {
+    margin: 14px 18px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex; align-items: center; gap: 14px;
+    border: 1px solid var(--line);
+  }
+  .progress-ring .num {
+    font-size: 20px; font-weight: 700;
+    color: var(--ocean);
+  }
+  .progress-ring .num small { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+  .progress-ring .meta { flex: 1; }
+  .progress-ring .meta .t { font-size: 13px; font-weight: 600; }
+  .progress-ring .meta .bar {
+    height: 6px;
+    border-radius: 3px;
+    background: #E2E8F0;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .progress-ring .meta .bar i {
+    display: block;
+    height: 100%;
+    width: 73%;
+    background: linear-gradient(90deg, var(--ocean), var(--aqua));
+    border-radius: 3px;
+  }
+
+  .field-list {
+    margin: 0 18px;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .field-row {
+    padding: 13px 14px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .field-row:last-child { border-bottom: none; }
+  .field-row .ico {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--shell);
+    color: var(--ocean);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .field-row .label { flex: 1; }
+  .field-row .label small { display: block; color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+  .field-row .value {
+    color: var(--ink-3); font-size: 12px;
+  }
+  .field-row.done .value { color: var(--kelp); font-weight: 600; }
+  .field-row.todo .value { color: var(--coral); font-weight: 600; }
+
+  .privacy-note {
+    margin: 14px 18px 0;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .privacy-note .lock { font-size: 14px; }
+  .privacy-note b { color: var(--deep-sea); }
+
+  /* === Frame 6: Auto-fill modal === */
+  .modal-screen {
+    background: rgba(2, 30, 60, 0.55);
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-back-content {
+    position: absolute;
+    inset: 0;
+    background: #F8FAFC;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .mocked-h5 {
+    padding: 50px 16px 16px;
+    color: var(--ink-2);
+  }
+  .mocked-h5 .h5-title {
+    font-weight: 700; color: var(--ink);
+    font-size: 16px;
+  }
+  .mocked-h5 .h5-sub { font-size: 12px; margin-top: 4px; }
+  .mocked-h5 .h5-form {
+    margin-top: 16px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .mocked-h5 .h5-form .ln {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+    font-size: 12px;
+    color: var(--ink-3);
+    display: flex; justify-content: space-between;
+  }
+  .mocked-h5 .h5-form .ln:last-child { border-bottom: none; }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    padding: 18px 18px 24px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.15);
+  }
+  .modal-card .grabber {
+    width: 36px; height: 4px; border-radius: 2px;
+    background: #CBD5E1;
+    margin: 0 auto 14px;
+  }
+  .modal-card .modal-head {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .modal-card .pet-mini {
+    width: 50px; height: 50px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .modal-card .modal-head .ttl { font-size: 16px; font-weight: 700; }
+  .modal-card .modal-head .sub { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+
+  .fill-list {
+    margin-top: 12px;
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .fill-list .row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 0;
+    font-size: 12px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .fill-list .row:last-child { border-bottom: none; }
+  .fill-list .row .k { color: var(--ink-3); }
+  .fill-list .row .v {
+    color: var(--ink); font-weight: 600;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .fill-list .row .v::after {
+    content: "✓";
+    color: var(--kelp);
+    font-size: 11px;
+  }
+  .fill-list .summary {
+    text-align: right;
+    font-size: 11px;
+    color: var(--ink-3);
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    margin-top: 4px;
+  }
+  .fill-list .summary b { color: var(--ocean); }
+
+  .reward-tip {
+    margin-top: 12px;
+    background: linear-gradient(95deg, #FFF7E6, #FFE8B8);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #92400E;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .reward-tip b { color: #B45309; }
+  .reward-tip .gift { font-size: 16px; }
+
+  .modal-actions {
+    margin-top: 14px;
+    display: flex; gap: 10px;
+  }
+  .modal-actions .ghost {
+    flex: 1;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .modal-actions .primary {
+    flex: 2;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    border-radius: 999px;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px -4px rgba(0,119,182,0.5);
+  }
+
+  /* === Annotations === */
+  .legend {
+    max-width: 1400px;
+    margin: 50px auto 0;
+    background: #fff;
+    border-radius: 18px;
+    padding: 22px 26px;
+    border: 1px solid var(--line);
+  }
+  .legend h2 {
+    font-size: 17px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .legend-item {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .legend-item b { color: var(--ink); display: block; margin-bottom: 2px; }
+  .legend-item .num {
+    display: inline-block;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--deep-sea); color: #fff;
+    font-size: 11px; font-weight: 700;
+    text-align: center; line-height: 22px;
+    margin-right: 8px;
+  }
+
+  .footer {
+    max-width: 1400px;
+    margin: 24px auto 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-title">
+    <h1>胖乖省钱宝 · 交互原型图 v1.0</h1>
+    <div class="subtitle">基于《全自动 AI 校园生活服务平台产品设计方案》— OpenClaw Agent 驱动的大学生超级入口</div>
+  </div>
+  <div class="doc-meta">
+    <span class="tag primary">High-Fidelity Mockup</span>
+    <span class="tag">Mobile · 6 Screens</span>
+    <span class="tag">2026-05-04</span>
+  </div>
+</div>
+
+<div class="stage">
+
+  <!-- ============== Frame 1: Home / Saving Cockpit ============== -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></span>
+        </div>
+        <div class="scroll">
+          <!-- HERO -->
+          <div class="hero">
+            <div class="hero-top">
+              <div>
+                <div class="hero-greeting">Hi，沧州交院 · 18栋</div>
+                <div class="hero-name">小明同学 👋</div>
+              </div>
+              <div class="coin">🐟 鱼饼 ×2,386</div>
+            </div>
+            <div class="pangguai">
+              <div class="avatar">🐧</div>
+              <div class="speech-title">胖乖深海雷达 · 今日扫描</div>
+              <div class="speech-msg">食堂二楼有 ¥18 减 ¥10 隐藏券<br>外卖共 7 张大额券即将过期</div>
+            </div>
+            <div class="quick-actions">
+              <div class="qa-item"><span class="ico">⚡️</span>一键挖券</div>
+              <div class="qa-item"><span class="ico">🍜</span>外卖托管</div>
+              <div class="qa-item"><span class="ico">📚</span>抢课助手</div>
+              <div class="qa-item"><span class="ico">🔌</span>电费代缴</div>
+            </div>
+          </div>
+
+          <!-- Alert -->
+          <div class="alert-banner">
+            <span class="ico">⚠️</span>
+            <span class="txt"><b>宿管办断电通知</b><br><span style="font-size:11px;color:#92400E">12 号楼今晚 23:00 断电，余额仅剩 ¥8.2</span></span>
+            <span class="btn">代缴费</span>
+          </div>
+
+          <!-- Section: 一键全网挖券 -->
+          <div class="section">
+            <div class="section-title">
+              <h3><span class="pulse"></span>胖乖正在挖的券</h3>
+              <span class="more">全部 ›</span>
+            </div>
+
+            <div class="coupon-card">
+              <div class="merchant b1">🍔</div>
+              <div class="info">
+                <div class="name">塔斯汀 · 校园店</div>
+                <div class="desc">¥25 减 ¥12 · 距你 280m</div>
+                <div class="tag-row">
+                  <span class="mini-tag hot">🔥 校内 TOP1</span>
+                  <span class="mini-tag agent">Agent 代领</span>
+                </div>
+              </div>
+              <div class="action">一键领</div>
+            </div>
+
+            <div class="coupon-card">
+              <div class="merchant">🍵</div>
+              <div class="info">
+                <div class="name">蜜雪冰城</div>
+                <div class="desc">3 张叠加券 · 第二杯 ¥0.01</div>
+                <div class="tag-row">
+                  <span class="mini-tag">隐藏券</span>
+                  <span class="mini-tag agent">自动跳转</span>
+                </div>
+              </div>
+              <div class="action">一键领</div>
+            </div>
+
+            <div class="coupon-card">
+              <div class="merchant b2">🥤</div>
+              <div class="info">
+                <div class="name">瑞幸 · 大学城店</div>
+                <div class="desc">咖啡 9.9 折 · 限今日 22:00</div>
+                <div class="tag-row">
+                  <span class="mini-tag">即将过期</span>
+                </div>
+              </div>
+              <div class="action">一键领</div>
+            </div>
+          </div>
+
+          <!-- 校园墙 -->
+          <div class="section">
+            <div class="section-title">
+              <h3>📌 校园墙 · AI 速读</h3>
+              <span class="more">更多 ›</span>
+            </div>
+            <div class="coupon-card" style="background: linear-gradient(135deg,#F0F9FF,#fff);">
+              <div class="merchant" style="background:linear-gradient(135deg,#DBEAFE,#93C5FD);">📣</div>
+              <div class="info">
+                <div class="name">教务系统：选修课补选今晚开抢</div>
+                <div class="desc">22:00 开放 · 已 1.2k 人收藏</div>
+                <div class="tag-row">
+                  <span class="mini-tag agent">交给胖乖</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Tabbar -->
+        <div class="tabbar">
+          <div class="item active"><div class="dot">🏠</div>首页</div>
+          <div class="item"><div class="dot">⚡️</div>托管</div>
+          <div class="item"><div class="dot">🧪</div>实验室</div>
+          <div class="item"><div class="dot">👤</div>我的</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-label"><strong>① 智能省钱驾驶舱</strong>首页 · 高频小利 · 雷达扫描</div>
+  </div>
+
+  <!-- ============== Frame 2: Agent Working ============== -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status-bar" style="color:#fff;">
+          <span>9:41</span>
+          <span class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></span>
+        </div>
+        <div class="agent-work">
+          <div class="agent-title">胖乖正在深海作业</div>
+          <div class="agent-subtitle">已接管美团 App · 请勿离开页面</div>
+
+          <div class="agent-pet">🐧</div>
+
+          <div class="agent-progress">
+            <div class="progress-row done">
+              <div class="step">✓</div>
+              <div class="label">解析 3 家校内商家券池</div>
+              <div class="time">0.4s</div>
+            </div>
+            <div class="progress-row done">
+              <div class="step">✓</div>
+              <div class="label">登录美团校园账号</div>
+              <div class="time">1.2s</div>
+            </div>
+            <div class="progress-row active">
+              <div class="step">3</div>
+              <div class="label">自动跳转领取塔斯汀大额券…</div>
+              <div class="time">⏳</div>
+            </div>
+            <div class="progress-row pending">
+              <div class="step">4</div>
+              <div class="label">同步领蜜雪 / 瑞幸优惠</div>
+              <div class="time">--</div>
+            </div>
+            <div class="progress-row pending">
+              <div class="step">5</div>
+              <div class="label">汇总核销码到首页</div>
+              <div class="time">--</div>
+            </div>
+          </div>
+
+          <div class="agent-tip">⚓️ OpenClaw 在你本地终端模拟点击<br>账号、密码、地址 全程不上传服务器</div>
+          <div class="agent-cancel">取消任务</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-label"><strong>② Agent 执行中</strong>OpenClaw · 透明可视化进度</div>
+  </div>
+
+  <!-- ============== Frame 3: Managed Snatch ============== -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></span>
+        </div>
+        <div class="scroll">
+          <div class="page-header">
+            <div>
+              <div class="page-title">⚡️ 全自动托管中心</div>
+              <div class="page-sub">3 个任务运行中 · 已为你节省 ¥86.3</div>
+            </div>
+            <div class="icon-btn">＋</div>
+          </div>
+
+          <div class="energy-bar">
+            <div class="ico">💧</div>
+            <div class="meta">
+              <div class="label">胖乖体力 · 用于代抢/秒杀</div>
+              <div class="value">680 / 1000 ⚡️</div>
+            </div>
+            <div class="recharge">充能</div>
+          </div>
+
+          <!-- Task: 外卖托管 -->
+          <div class="task-card">
+            <div class="task-head">
+              <div class="icon">🍜</div>
+              <div>
+                <div class="name">外卖托管 · 午餐</div>
+                <div style="font-size:11px;color:var(--ink-3);">预算 ¥18 · 川湘菜偏好</div>
+              </div>
+              <span class="status run">运行中</span>
+            </div>
+            <div class="task-body">
+              <div class="row"><span>当前最优方案</span><b>蜀香鱼粉 ¥12.8</b></div>
+              <div class="row"><span>已比价</span><b>23 家店 / 47 张券</b></div>
+              <div class="row"><span>预计下单</span><b>11:30 自动锁单</b></div>
+            </div>
+            <div class="task-footer">
+              <div class="ghost">查看详情</div>
+              <div class="primary">立即下单</div>
+            </div>
+          </div>
+
+          <!-- Task: 选修课秒杀 -->
+          <div class="task-card">
+            <div class="task-head">
+              <div class="icon b">📚</div>
+              <div>
+                <div class="name">选修课秒杀 · 心理学导论</div>
+                <div style="font-size:11px;color:var(--ink-3);">22:00:00 开抢 · 容量 60 人</div>
+              </div>
+              <span class="status warm">Agent 预热中</span>
+            </div>
+            <div class="task-body">
+              <div class="row"><span>消耗体力</span><b>120 ⚡️</b></div>
+              <div class="row"><span>毫秒级响应</span><b>预估 38ms</b></div>
+              <div class="row"><span>成功率</span><b>92%（同类历史）</b></div>
+            </div>
+            <div class="task-footer">
+              <div class="ghost">取消托管</div>
+              <div class="primary">查看准备情况</div>
+            </div>
+          </div>
+
+          <!-- Task: 演唱会 -->
+          <div class="task-card">
+            <div class="task-head">
+              <div class="icon c">🎤</div>
+              <div>
+                <div class="name">薛之谦 · 长沙站</div>
+                <div style="font-size:11px;color:var(--ink-3);">5/12 20:00 开票 · 内场 ¥680</div>
+              </div>
+              <span class="status idle">待启动</span>
+            </div>
+            <div class="task-body">
+              <div class="row"><span>已接管平台</span><b>大麦 · 猫眼</b></div>
+              <div class="row"><span>所需体力</span><b>500 ⚡️</b></div>
+            </div>
+            <div class="task-footer">
+              <div class="ghost">参数设置</div>
+              <div class="primary">启动监控</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <div class="item"><div class="dot">🏠</div>首页</div>
+          <div class="item active"><div class="dot">⚡️</div>托管</div>
+          <div class="item"><div class="dot">🧪</div>实验室</div>
+          <div class="item"><div class="dot">👤</div>我的</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-label"><strong>③ 全自动托管助手</strong>外卖 / 抢课 / 演唱会 · 卡片化状态</div>
+  </div>
+
+  <!-- ============== Frame 4: Earn Lab ============== -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></span>
+        </div>
+        <div class="scroll">
+          <div class="page-header">
+            <div>
+              <div class="page-title">🧪 胖乖实验室</div>
+              <div class="page-sub">让胖乖替你赚零花钱</div>
+            </div>
+            <div class="icon-btn">📒</div>
+          </div>
+
+          <!-- 鱼篓 / 余额 -->
+          <div class="lab-hero">
+            <div class="label">本月已省 + 已赚</div>
+            <div class="balance">¥248.6<small> 鱼篓总值</small></div>
+            <div class="actions">
+              <div class="pill">📊 收益明细</div>
+              <div class="pill">🎁 兑换皮肤</div>
+              <div class="pill">💸 提现</div>
+            </div>
+          </div>
+
+          <!-- 档案馆引导 -->
+          <div class="vault-banner">
+            <div class="vault-ico">🔐</div>
+            <div class="vault-text">
+              <div class="t1">胖乖档案馆 · 解锁一键代填</div>
+              <div class="t2">完成 73% · 还差 4 项即可办卡赚 ¥58</div>
+            </div>
+            <div class="arrow">›</div>
+          </div>
+
+          <!-- 任务标题 -->
+          <div class="section" style="padding:6px 18px 8px;">
+            <div class="section-title" style="margin-bottom:0;">
+              <h3>🌊 高净值任务</h3>
+              <span class="more">全部 ›</span>
+            </div>
+          </div>
+
+          <!-- Task grid -->
+          <div class="task-grid">
+            <div class="grid-card hi-value">
+              <span class="badge" style="background:#FEE2E2;color:#B91C1C;">推荐</span>
+              <div class="reward">¥58<small> /单</small></div>
+              <div class="title">中国移动 · 校园卡</div>
+              <div class="desc">15 项字段已就绪<br>胖乖代填 10 秒办</div>
+              <div class="agent-go">胖乖代办</div>
+            </div>
+            <div class="grid-card hi-value">
+              <span class="badge" style="background:#FEE2E2;color:#B91C1C;">热</span>
+              <div class="reward">¥42<small> /单</small></div>
+              <div class="title">联通 · 沃派学生卡</div>
+              <div class="desc">仅校园 IP 可办<br>需身份证正反面</div>
+              <div class="agent-go">胖乖代办</div>
+            </div>
+            <div class="grid-card">
+              <span class="badge">代看</span>
+              <div class="reward">+8<small> 鱼饼</small></div>
+              <div class="title">微博 · 视频浏览</div>
+              <div class="desc">胖乖替你看 5 分钟</div>
+              <div class="agent-go" style="background:#F1F5F9;color:var(--ink);">放手不管</div>
+            </div>
+            <div class="grid-card">
+              <span class="badge">代看</span>
+              <div class="reward">+12<small> 鱼饼</small></div>
+              <div class="title">闲鱼 · 浏览商品</div>
+              <div class="desc">3 分钟自动滑动</div>
+              <div class="agent-go" style="background:#F1F5F9;color:var(--ink);">放手不管</div>
+            </div>
+          </div>
+
+          <!-- 社交助攻 -->
+          <div class="section">
+            <div class="section-title">
+              <h3>🪄 社交助攻</h3>
+            </div>
+            <div class="coupon-card">
+              <div class="merchant" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8);">🐠</div>
+              <div class="info">
+                <div class="name">转赠多余的"胖乖体力"</div>
+                <div class="desc">平均交易价 ¥0.05 / ⚡️</div>
+              </div>
+              <div class="action">去转赠</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabbar">
+          <div class="item"><div class="dot">🏠</div>首页</div>
+          <div class="item"><div class="dot">⚡️</div>托管</div>
+          <div class="item active"><div class="dot">🧪</div>实验室</div>
+          <div class="item"><div class="dot">👤</div>我的</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-label"><strong>④ 胖乖实验室</strong>赚钱页 · 档案馆 · 代填变现</div>
+  </div>
+
+  <!-- ============== Frame 5: Vault / Profile ============== -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></span>
+        </div>
+        <div class="vault-page">
+          <div class="vault-hero">
+            <div class="lock-ico">🔐</div>
+            <h2>胖乖加密档案馆</h2>
+            <p>15 项常用字段 一次录入 · 全平台秒填<br>仅在你本地终端调用，云端不留痕</p>
+          </div>
+
+          <div class="progress-ring">
+            <div class="num">11<small> / 15</small></div>
+            <div class="meta">
+              <div class="t">完成度 73% · 再补 4 项可解锁全部办卡</div>
+              <div class="bar"><i></i></div>
+            </div>
+          </div>
+
+          <div style="padding:6px 18px;font-size:12px;color:var(--ink-3);">基础信息</div>
+          <div class="field-list">
+            <div class="field-row done">
+              <div class="ico">🆔</div>
+              <div class="label">真实姓名<small>OpenClaw 加密 · AES-256</small></div>
+              <div class="value">已加密 ✓</div>
+            </div>
+            <div class="field-row done">
+              <div class="ico">📱</div>
+              <div class="label">手机号<small>美团/淘宝/拼多多复用</small></div>
+              <div class="value">已加密 ✓</div>
+            </div>
+            <div class="field-row done">
+              <div class="ico">🏠</div>
+              <div class="label">宿舍地址<small>18栋 · 308 室</small></div>
+              <div class="value">已加密 ✓</div>
+            </div>
+            <div class="field-row todo">
+              <div class="ico">📷</div>
+              <div class="label">身份证正反面<small>办卡必填 · 解锁 ¥58 任务</small></div>
+              <div class="value">去补全 ›</div>
+            </div>
+            <div class="field-row todo">
+              <div class="ico">🎓</div>
+              <div class="label">学籍学号<small>解锁选修课/教务自动登录</small></div>
+              <div class="value">去补全 ›</div>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            <span class="lock">🔒</span> <b>胖乖承诺：</b>所有敏感字段使用 OpenClaw 本地沙箱加密，胖乖<b>无法读取明文</b>，代填时直接吐字到目标 App，全程不经服务器。
+          </div>
+
+          <div style="padding:14px 18px;">
+            <div class="primary" style="background: linear-gradient(135deg, var(--ocean), var(--aqua)); color:#fff; padding:13px; text-align:center; border-radius:999px; font-weight:700; font-size:14px; box-shadow:0 8px 18px -4px rgba(0,119,182,0.5);">补全字段 · 解锁高净值任务</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-label"><strong>⑤ 胖乖加密档案馆</strong>本地沙箱 · 一次录入 · 全网代填</div>
+  </div>
+
+  <!-- ============== Frame 6: Auto-fill Confirm Modal ============== -->
+  <div class="frame-wrap">
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons"><span>📶</span><span>📡</span><span>🔋</span></span>
+        </div>
+        <div class="modal-screen">
+          <div class="modal-back-content">
+            <div class="mocked-h5">
+              <div class="h5-title">中国移动 · 校园卡办理</div>
+              <div class="h5-sub">m.10086.cn / campus</div>
+              <div class="h5-form">
+                <div class="ln"><span>姓名</span><span>请输入</span></div>
+                <div class="ln"><span>身份证号</span><span>请输入</span></div>
+                <div class="ln"><span>手机号</span><span>请输入</span></div>
+                <div class="ln"><span>收货地址</span><span>请输入</span></div>
+                <div class="ln"><span>……</span><span>共 15 项</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-card">
+            <div class="grabber"></div>
+            <div class="modal-head">
+              <div class="pet-mini">🐧</div>
+              <div>
+                <div class="ttl">胖乖代填 · 10 秒搞定</div>
+                <div class="sub">检测到办卡表单 15 项，可全部自动填写</div>
+              </div>
+            </div>
+
+            <div class="fill-list">
+              <div class="row"><span class="k">姓名</span><span class="v">王 ** </span></div>
+              <div class="row"><span class="k">身份证号</span><span class="v">130 *** ****1234</span></div>
+              <div class="row"><span class="k">手机号</span><span class="v">158 **** 8821</span></div>
+              <div class="row"><span class="k">宿舍地址</span><span class="v">18栋 308 室</span></div>
+              <div class="row"><span class="k">收货方式</span><span class="v">校内菜鸟驿站</span></div>
+              <div class="summary">还有 <b>10 项</b> 已就绪 · 全部本地解密</div>
+            </div>
+
+            <div class="reward-tip">
+              <span class="gift">🎁</span>
+              <span>办卡完成立得 <b>¥58 话费券 + 胖乖成就表情包 ×1</b></span>
+            </div>
+
+            <div class="modal-actions">
+              <div class="ghost">手动填写</div>
+              <div class="primary">⚡️ 让胖乖代填</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-label"><strong>⑥ 代填确认弹窗</strong>关键转化节点 · 拦截流失 · 即时奖励</div>
+  </div>
+
+</div>
+
+<!-- Annotations -->
+<div class="legend">
+  <h2>🎯 设计要点说明（与 PRD 对应）</h2>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <b><span class="num">1</span>智能省钱驾驶舱</b>
+      高频小利养习惯：胖乖深海雷达 + 一键挖券 + 实时预警（断电/抢课），首页即触发 Agent 行动力，培养每日打开。
+    </div>
+    <div class="legend-item">
+      <b><span class="num">2</span>Agent 工作可视化</b>
+      OpenClaw 执行透明化：步骤进度 + 时长 + 隐私提示。让用户安心把账号交给胖乖，深海/潜水视觉强化 IP 记忆。
+    </div>
+    <div class="legend-item">
+      <b><span class="num">3</span>托管中心</b>
+      重价值任务卡片化：状态语言（预热中 / 运行中 / 待启动）+ 体力消耗，把不可见的脚本能力具象化为可控产品。
+    </div>
+    <div class="legend-item">
+      <b><span class="num">4</span>胖乖实验室</b>
+      鱼篓/鱼饼积分 + 高净值办卡入口 + 代看降低抵触感。突出"档案馆解锁高收益"的诱饵，驱动用户补全敏感信息。
+    </div>
+    <div class="legend-item">
+      <b><span class="num">5</span>加密档案馆</b>
+      隐私安全是核心信任锚：醒目"本地沙箱"承诺 + 字段进度条 + 明确告知"明文不上云"，是产品壁垒所在。
+    </div>
+    <div class="legend-item">
+      <b><span class="num">6</span>代填弹窗（核心转化）</b>
+      办卡前最后一公里拦截：脱敏预览 + 即时奖励 + 一键 CTA。这是 PRD 4.1 节"10 秒转化"方案的视觉承载。
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  胖乖省钱宝 · Designed for OpenClaw Agent · 2026 © Pangguai
+</div>
+
+</body>
+</html>

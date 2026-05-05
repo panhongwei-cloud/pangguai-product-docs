@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胖乖省钱宝 · 用户旅程图 & 转化漏斗</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --deep-sea: #023E8A;
+    --ocean: #0077B6;
+    --aqua: #00B4D8;
+    --foam: #90E0EF;
+    --shell: #CAF0F8;
+    --fish-yellow: #FFD60A;
+    --coral: #FF6B6B;
+    --kelp: #06D6A0;
+    --bg: #F4F8FB;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --line: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #DBF1FF 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% 10%, #E5F8F0 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 56px 32px 80px;
+  }
+  .doc-header {
+    max-width: 1280px;
+    margin: 0 auto 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .doc-title h1 {
+    font-size: 30px;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .doc-title .subtitle {
+    margin-top: 8px; font-size: 13px; color: var(--ink-2);
+  }
+  .doc-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 12px; padding: 6px 12px; border-radius: 999px;
+    background: #fff; border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .tag.primary { background: var(--deep-sea); color: #fff; border-color: var(--deep-sea); }
+
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px;
+    border: 1px solid var(--line);
+    margin-bottom: 28px;
+    box-shadow: 0 6px 20px -10px rgba(2,62,138,0.12);
+  }
+  .card h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+  .card .desc {
+    font-size: 13px; color: var(--ink-2); margin-bottom: 22px;
+  }
+
+  .mermaid-wrap {
+    background: linear-gradient(180deg, #F8FCFF, #F4F8FB);
+    border: 1px dashed #CFE3F4;
+    border-radius: 14px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+  .mermaid { font-family: inherit !important; }
+
+  /* Funnel */
+  .funnel-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 900px) {
+    .funnel-grid { grid-template-columns: 1fr; }
+  }
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+  .funnel-step {
+    width: 100%;
+    background: linear-gradient(90deg, var(--ocean), var(--aqua));
+    color: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+  .funnel-step.s1 { width: 100%; }
+  .funnel-step.s2 { width: 90%; background: linear-gradient(90deg, #0077B6, #00B4D8); }
+  .funnel-step.s3 { width: 78%; background: linear-gradient(90deg, #00B4D8, #48CAE4); }
+  .funnel-step.s4 {
+    width: 60%;
+    background: linear-gradient(90deg, #FFB703, #FFD60A);
+    color: #78350F;
+  }
+  .funnel-step.s5 {
+    width: 42%;
+    background: linear-gradient(90deg, #FF8A00, #FF6B6B);
+  }
+  .funnel-step.s6 {
+    width: 28%;
+    background: linear-gradient(90deg, #06D6A0, #048A6B);
+  }
+  .funnel-step .left .name { font-size: 14px; font-weight: 700; }
+  .funnel-step .left .meta { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+  .funnel-step .right { text-align: right; }
+  .funnel-step .right .num { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+  .funnel-step .right .pct { font-size: 11px; opacity: 0.85; }
+
+  .funnel-side {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .insight {
+    border-left: 3px solid var(--aqua);
+    padding: 8px 14px;
+    background: #F8FCFF;
+    border-radius: 0 10px 10px 0;
+  }
+  .insight.warn { border-color: var(--coral); background: #FEF2F2; }
+  .insight.win { border-color: var(--kelp); background: #F0FDF4; }
+  .insight .ttl {
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .insight .body {
+    font-size: 12px; color: var(--ink-2); margin-top: 4px; line-height: 1.6;
+  }
+
+  /* Persona row */
+  .persona-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .persona-row { grid-template-columns: 1fr; } }
+  .persona {
+    background: linear-gradient(160deg, #FFFFFF, #F4F8FB);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .persona .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .persona .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .persona .name { font-size: 14px; font-weight: 700; }
+  .persona .tags {
+    font-size: 11px; color: var(--ink-3); margin-top: 2px;
+  }
+  .persona .scenario {
+    font-size: 12px; color: var(--ink-2); line-height: 1.65;
+  }
+  .persona .scenario b { color: var(--deep-sea); }
+
+  /* Key metrics */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .metrics-row { grid-template-columns: repeat(2, 1fr); } }
+  .metric-card {
+    background: linear-gradient(160deg, #fff, #F8FCFF);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .metric-card .label { font-size: 11px; color: var(--ink-3); }
+  .metric-card .value {
+    font-size: 22px; font-weight: 800; margin-top: 4px;
+    color: var(--deep-sea); letter-spacing: -0.5px;
+  }
+  .metric-card .delta { font-size: 11px; margin-top: 2px; color: var(--kelp); font-weight: 600; }
+  .metric-card.warn .value { color: var(--coral); }
+
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-title">
+    <h1>用户旅程图 & 转化漏斗</h1>
+    <div class="subtitle">胖乖省钱宝 · 6 屏原型间的导航逻辑、关键节点与商业指标</div>
+  </div>
+  <div class="doc-meta">
+    <span class="tag primary">Journey Map</span>
+    <span class="tag">Funnel Analysis</span>
+    <span class="tag">2026-05-04</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 1. 三类典型用户场景 -->
+  <div class="card">
+    <h2>① 三类典型用户场景</h2>
+    <div class="desc">基于 PRD §1.2 用户痛点拆解，覆盖日常、突发、变现三种使用动机。</div>
+    <div class="persona-row">
+      <div class="persona">
+        <div class="head">
+          <div class="avatar">🍜</div>
+          <div>
+            <div class="name">省钱党 · 大一新生</div>
+            <div class="tags">每日打开 · 高频小利</div>
+          </div>
+        </div>
+        <div class="scenario">
+          中午饿了打开 App，胖乖已经在<b>外卖托管</b>里挑出 ¥12.8 的最优方案。
+          首页雷达又扫到瑞幸 9.9 折，点一下就让胖乖<b>跳过去领</b>，全程不用切到美团。
+        </div>
+      </div>
+      <div class="persona">
+        <div class="head">
+          <div class="avatar">📚</div>
+          <div>
+            <div class="name">焦虑党 · 大三学生</div>
+            <div class="tags">突发抢购 · 重价值任务</div>
+          </div>
+        </div>
+        <div class="scenario">
+          22:00 选修课开抢前，提前一天把任务交给胖乖。
+          到点<b>毫秒级抢课</b>，期间还能睡觉。同样能力延伸到<b>演唱会、琴房</b>。
+        </div>
+      </div>
+      <div class="persona">
+        <div class="head">
+          <div class="avatar">💰</div>
+          <div>
+            <div class="name">薅毛党 · 大学生兼职</div>
+            <div class="tags">变现导向 · 高净值任务</div>
+          </div>
+        </div>
+        <div class="scenario">
+          为了赚 ¥58，先去补全<b>胖乖档案馆</b>。
+          补全后办卡只要 10 秒，胖乖代填完直接到账，比手动快 8 倍。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 用户旅程图（Mermaid Flow） -->
+  <div class="card">
+    <h2>② 全旅程导航图（6 屏间的连接关系）</h2>
+    <div class="desc">从启动 → 决策 → Agent 执行 → 反馈 / 变现的完整路径。深色节点为关键转化节点，金色节点为 Agent 介入点。</div>
+    <div class="mermaid-wrap">
+      <pre class="mermaid">
+flowchart TD
+    Start([🐧 启动 App]) --> Home[屏① 智能省钱驾驶舱]
+
+    Home --> |"看到隐藏券<br/>(高频)"| Coupon{需要哪类服务?}
+    Home --> |"收到断电预警"| Alert[实时预警 · 代缴费]
+    Home --> |"主动赚钱"| Lab[屏④ 胖乖实验室]
+    Home --> |"重价值任务"| Manage[屏③ 全自动托管中心]
+
+    Coupon --> |日常领券| Quick[⚡️ 一键挖券]
+    Coupon --> |外卖托管| Manage
+    Coupon --> |校园墙速读| Wall[AI 速读 / 收藏]
+
+    Quick --> Working[屏② Agent 工作可视化]
+    Manage --> |启动监控| Working
+    Alert --> Working
+
+    Lab --> Vault{档案馆完成度?}
+    Vault --> |"&lt;100% (常态)"| FillProfile[屏⑤ 胖乖加密档案馆]
+    Vault --> |"已 100%"| HighTask[高净值任务 · 办卡]
+
+    FillProfile --> |补全字段| HighTask
+    HighTask --> Modal[屏⑥ 代填确认弹窗]
+
+    Modal --> |"⚡️ 让胖乖代填<br/>(核心转化)"| Working
+    Modal --> |手动填写| Drop[流失]
+
+    Working --> Result{执行结果}
+    Result --> |成功| Reward[🎁 鱼篓 + 表情包奖励]
+    Result --> |失败/取消| Home
+
+    Reward --> Share[💬 分享到社交圈<br/>勋章墙裂变]
+    Reward --> Home
+
+    Share --> NewUser([新用户 · 病毒增长])
+
+    classDef key fill:#023E8A,stroke:#023E8A,color:#fff,font-weight:700;
+    classDef agent fill:#FFD60A,stroke:#B45309,color:#78350F,font-weight:700;
+    classDef win fill:#06D6A0,stroke:#048A6B,color:#fff;
+    classDef warn fill:#FEE2E2,stroke:#B91C1C,color:#B91C1C;
+    classDef screen fill:#CAF0F8,stroke:#0077B6,color:#023E8A,font-weight:600;
+
+    class Home,Manage,Lab,FillProfile,Modal screen;
+    class Working agent;
+    class Modal,HighTask key;
+    class Reward,Share,NewUser win;
+    class Drop warn;
+      </pre>
+    </div>
+  </div>
+
+  <!-- 3. 转化漏斗 -->
+  <div class="card">
+    <h2>③ 核心商业漏斗：从打开 App 到办卡成单</h2>
+    <div class="desc">PRD §4.1「10 秒转化」方案的量化预期 · 数据为试点学校假设值，上线后用真实数据替换。</div>
+    <div class="funnel-grid">
+      <div class="funnel">
+        <div class="funnel-step s1">
+          <div class="left">
+            <div class="name">① 打开 App</div>
+            <div class="meta">DAU · 试点 3 校</div>
+          </div>
+          <div class="right">
+            <div class="num">10,000</div>
+            <div class="pct">100%</div>
+          </div>
+        </div>
+        <div class="funnel-step s2">
+          <div class="left">
+            <div class="name">② 触发省钱动作</div>
+            <div class="meta">领券 / 托管 / 抢课</div>
+          </div>
+          <div class="right">
+            <div class="num">7,200</div>
+            <div class="pct">72% · 雷达 + 预警驱动</div>
+          </div>
+        </div>
+        <div class="funnel-step s3">
+          <div class="left">
+            <div class="name">③ 进入实验室赚钱页</div>
+            <div class="meta">看到高净值任务</div>
+          </div>
+          <div class="right">
+            <div class="num">3,800</div>
+            <div class="pct">38%</div>
+          </div>
+        </div>
+        <div class="funnel-step s4">
+          <div class="left">
+            <div class="name">④ 点开办卡 / 跳 H5</div>
+            <div class="meta">CPA 入口曝光</div>
+          </div>
+          <div class="right">
+            <div class="num">1,400</div>
+            <div class="pct">14%</div>
+          </div>
+        </div>
+        <div class="funnel-step s5">
+          <div class="left">
+            <div class="name">⑤ 触发胖乖代填弹窗</div>
+            <div class="meta">关键拦截点</div>
+          </div>
+          <div class="right">
+            <div class="num">1,260</div>
+            <div class="pct">90% · 拦截流失</div>
+          </div>
+        </div>
+        <div class="funnel-step s6">
+          <div class="left">
+            <div class="name">⑥ 完成办卡 (CPA 计费)</div>
+            <div class="meta">10 秒成单 · 约 ¥58/单</div>
+          </div>
+          <div class="right">
+            <div class="num">670</div>
+            <div class="pct">6.7% · 行业基准 0.8%</div>
+          </div>
+        </div>
+      </div>
+      <div class="funnel-side">
+        <div class="insight">
+          <div class="ttl">📈 关键提升点</div>
+          <div class="body">从 ④ → ⑤ 的<b>「代填弹窗」</b>是转化拐点。行业平均 H5 表单完成率仅 8–12%，胖乖把它替换为<b>"用户只点一次确认"</b>。</div>
+        </div>
+        <div class="insight win">
+          <div class="ttl">✅ 8× 转化率提升</div>
+          <div class="body">行业 CPA 办卡成单率约 0.8%，胖乖借助档案馆 + Agent 代填，预期拉到 <b>6.7%</b>。单 DAU 价值：¥58 × 6.7% ≈ <b>¥3.9</b>。</div>
+        </div>
+        <div class="insight warn">
+          <div class="ttl">⚠️ 主要流失点</div>
+          <div class="body">③ → ④ 的 24% 流失多发生在"看到办卡但档案没填"。需要在屏④ <b>更激进引导</b>补全档案馆（PRD §3.3 重点）。</div>
+        </div>
+        <div class="insight">
+          <div class="ttl">🌊 第二曲线</div>
+          <div class="body">⑥ 完成的用户 70% 会进入 <b>勋章墙分享</b>，平均带来 1.4 个新增 — 鱼篓的"具象化省钱金额"是裂变核心钩子。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Phase 1 MVP 关键指标 -->
+  <div class="card">
+    <h2>④ Phase 1 MVP 关键北极星指标</h2>
+    <div class="desc">对应 PRD §6 实施路线图 · MVP 阶段只看 4 个指标，跑通"高频小利 + 代填转化"两条线。</div>
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="label">DAU / MAU 比</div>
+        <div class="value">≥ 45%</div>
+        <div class="delta">日活粘性 · 雷达养习惯</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Agent 任务成功率</div>
+        <div class="value">≥ 92%</div>
+        <div class="delta">领券 / 抢课实测</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">办卡 CPA 转化率</div>
+        <div class="value">6.7%</div>
+        <div class="delta">8× 行业基准</div>
+      </div>
+      <div class="metric-card warn">
+        <div class="label">档案馆完成率</div>
+        <div class="value">≥ 35%</div>
+        <div class="delta" style="color:var(--coral);">商业模式生死线</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">胖乖省钱宝 · Journey & Funnel · 2026 © Pangguai</div>
+
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#CAF0F8',
+      primaryTextColor: '#023E8A',
+      primaryBorderColor: '#0077B6',
+      lineColor: '#94A3B8',
+      secondaryColor: '#FFD60A',
+      tertiaryColor: '#F4F8FB',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
+      fontSize: '13px'
+    },
+    flowchart: {
+      curve: 'basis',
+      padding: 16,
+      nodeSpacing: 50,
+      rankSpacing: 60
+    }
+  });
+</script>
+
+</body>
+</html>
