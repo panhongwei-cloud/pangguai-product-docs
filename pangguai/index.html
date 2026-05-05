@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胖乖省钱宝 · 产品方案总览</title>
+<style>
+  :root {
+    --deep-sea: #023E8A;
+    --ocean: #0077B6;
+    --aqua: #00B4D8;
+    --foam: #90E0EF;
+    --shell: #CAF0F8;
+    --fish-yellow: #FFD60A;
+    --coral: #FF6B6B;
+    --kelp: #06D6A0;
+    --bg: #F4F8FB;
+    --ink: #0F172A;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --line: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 700px at 10% -10%, #DBF1FF 0%, transparent 60%),
+      radial-gradient(1000px 600px at 110% 10%, #E5F8F0 0%, transparent 55%),
+      radial-gradient(800px 500px at 50% 100%, #FFF8E1 0%, transparent 55%),
+      var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ==================== HERO ==================== */
+  .hero {
+    position: relative;
+    padding: 80px 32px 60px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "🐧";
+    position: absolute;
+    font-size: 280px;
+    opacity: 0.05;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -45%);
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--deep-sea), var(--ocean));
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px -8px rgba(2,62,138,0.4);
+  }
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--ocean), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  @media (max-width: 700px) { .hero h1 { font-size: 38px; } }
+  .hero .tagline {
+    margin-top: 18px;
+    font-size: 17px;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero .tagline b {
+    background: linear-gradient(120deg, transparent 60%, rgba(255,214,10,0.4) 60%);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .hero-stats {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat .v {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -1px;
+  }
+  .stat .l {
+    font-size: 12px;
+    color: var(--ink-3);
+    margin-top: 2px;
+  }
+
+  /* ==================== CONTAINER ==================== */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 32px 80px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 60px 0 22px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .section-head h2 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .section-head .desc {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  /* ==================== CARD GRID ==================== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  .doc-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 200px;
+  }
+  .doc-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--bg-grad-1, #F4F8FB), var(--bg-grad-2, #fff));
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .doc-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--ocean);
+    box-shadow: 0 24px 50px -16px rgba(2,62,138,0.25);
+  }
+  .doc-card:hover::before { opacity: 1; }
+  .doc-card > * { position: relative; z-index: 1; }
+
+  .doc-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .doc-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: linear-gradient(135deg, var(--ocean), var(--aqua));
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px -3px rgba(0,119,182,0.4);
+  }
+  .doc-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .doc-num {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .doc-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 2px;
+    color: var(--ink);
+  }
+  .doc-desc {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.65;
+    flex: 1;
+  }
+  .doc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .audience {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .audience .tag {
+    font-size: 10.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--shell);
+    color: var(--ocean);
+    font-weight: 600;
+  }
+  .open-arrow {
+    font-size: 14px;
+    color: var(--ocean);
+    font-weight: 700;
+    transition: transform 0.2s;
+  }
+  .doc-card:hover .open-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Card color variants */
+  .doc-card.c-prd .doc-icon { background: linear-gradient(135deg, #6366F1, #8B5CF6); box-shadow: 0 6px 14px -3px rgba(99,102,241,0.4); }
+  .doc-card.c-design .doc-icon { background: linear-gradient(135deg, var(--ocean), var(--aqua)); }
+  .doc-card.c-mvp .doc-icon { background: linear-gradient(135deg, #06D6A0, #048A6B); box-shadow: 0 6px 14px -3px rgba(6,214,160,0.4); }
+  .doc-card.c-journey .doc-icon { background: linear-gradient(135deg, #F59E0B, #FFD60A); box-shadow: 0 6px 14px -3px rgba(245,158,11,0.4); }
+  .doc-card.c-compete .doc-icon { background: linear-gradient(135deg, #EF4444, #FF6B6B); box-shadow: 0 6px 14px -3px rgba(239,68,68,0.4); }
+  .doc-card.c-bmc .doc-icon { background: linear-gradient(135deg, #14B8A6, #22D3EE); box-shadow: 0 6px 14px -3px rgba(20,184,166,0.4); }
+  .doc-card.c-pitch .doc-icon { background: linear-gradient(135deg, #EC4899, #F472B6); box-shadow: 0 6px 14px -3px rgba(236,72,153,0.4); }
+
+  /* Reading paths */
+  .paths {
+    margin-top: 36px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px 30px;
+  }
+  .paths h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--aqua));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .path-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .path-card {
+    background: linear-gradient(160deg, #fff, var(--bg));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .path-card .role {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .path-card .role .ico {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--shell);
+    color: var(--deep-sea);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .path-card .order {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
+  .path-card .order .step {
+    display: inline-block;
+    background: var(--shell);
+    color: var(--deep-sea);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin: 2px 4px 2px 0;
+    font-size: 11px;
+  }
+  .path-card .arrow {
+    color: var(--ink-3);
+    margin: 0 2px;
+  }
+
+  /* TLDR Block */
+  .tldr {
+    margin-top: 36px;
+    background: linear-gradient(135deg, var(--deep-sea), var(--ocean));
+    border-radius: 20px;
+    padding: 32px 36px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .tldr::before {
+    content: "🐠";
+    position: absolute;
+    font-size: 240px;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-15deg);
+    opacity: 0.08;
+  }
+  .tldr h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .tldr h2 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+  .tldr p {
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.8;
+    max-width: 720px;
+  }
+  .tldr p b {
+    color: var(--fish-yellow);
+    font-weight: 700;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    font-size: 12px;
+    color: var(--ink-3);
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="badge">PRODUCT PACKAGE · v1.0</div>
+  <h1>胖乖省钱宝</h1>
+  <div class="tagline">
+    全自动 AI 校园生活服务平台 — 用 <b>OpenClaw Agent</b> 替 2500 万大学生
+    <b>省时间、省金钱、赚零花</b>。<br>
+    本页是产品方案总览，按需点击进入对应资料。
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="v">7</div>
+      <div class="l">交付文档</div>
+    </div>
+    <div class="stat">
+      <div class="v">6</div>
+      <div class="l">屏交互原型</div>
+    </div>
+    <div class="stat">
+      <div class="v">8×</div>
+      <div class="l">办卡转化提升</div>
+    </div>
+    <div class="stat">
+      <div class="v">¥3.9</div>
+      <div class="l">单 DAU 月 ARPU</div>
+    </div>
+    <div class="stat">
+      <div class="v">¥1500w</div>
+      <div class="l">天使轮目标</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Doc cards -->
+  <div class="section-head">
+    <h2>📚 资料库</h2>
+    <div class="desc">7 份文档 · 按制作顺序排列 · 点击卡片直达</div>
+  </div>
+
+  <div class="card-grid">
+
+    <a href="胖乖省钱宝_产品设计方案.md" class="doc-card c-prd">
+      <div class="doc-head">
+        <div class="doc-icon">📋</div>
+        <div class="doc-meta">
+          <div class="doc-num">DOC 0 · BASELINE</div>
+          <div class="doc-title">产品设计方案（PRD）</div>
+        </div>
+      </div>
+      <div class="doc-desc">
+        所有后续文档的基础来源。涵盖产品愿景、核心 IP、OpenClaw 架构、3 大功能板块、商业策略 6 大章节。
+      </div>
+      <div class="doc-foot">
+        <div class="audience">
+          <span class="tag">全员</span>
+          <span class="tag">基础</span>
+        </div>
+        <span class="open-arrow">打开 →</span>
+      </div>
+    </a>
+
+    <a href="胖乖省钱宝_交互原型.html" class="doc-card c-design">
+      <div class="doc-head">
+        <div class="doc-icon">📱</div>
+        <div class="doc-meta">
+          <div class="doc-num">DOC 1 · WIREFRAME</div>
+          <div class="doc-title">6 屏完整交互原型</div>
+        </div>
+      </div>
+      <div class="doc-desc">
+        高保真原型：智能驾驶舱 / Agent 工作中 / 托管中心 / 实验室 / 加密档案馆 / 代填弹窗。深海蓝企鹅风。
+      </div>
+      <div class="doc-foot">
+        <div class="audience">
+          <span class="tag">设计</span>
+          <span class="tag">研发</span>
+        </div>
+        <span class="open-arrow">打开 →</span>
+      </div>
+    </a>
+
+    <a href="胖乖省钱宝_MVP三屏原型.html" class="doc-card c-mvp">
+      <div class="doc-head">
+        <div class="doc-icon">🚀</div>
+        <div class="doc-meta">
+          <div class="doc-num">DOC 2 · PHASE 1</div>
+          <div class="doc-title">MVP 三屏简化原型</div>
+        </div>
+      </div>
+      <div class="doc-desc">
+        Phase 1 冷启动可交付范围。砍掉非必要 Tab，只保留"外卖一键挖券"单点闭环。试点沧州交院 1500 人。
+      </div>
+      <div class="doc-foot">
+        <div class="audience">
+          <span class="tag">研发</span>
+          <span class="tag">PM</span>
+        </div>
+        <span class="open-arrow">打开 →</span>
+      </div>
+    </a>
+
+    <a href="胖乖省钱宝_用户旅程图.html" class="doc-card c-journey">
+      <div class="doc-head">
+        <div class="doc-icon">🗺</div>
+        <div class="doc-meta">
+          <div class="doc-num">DOC 3 · JOURNEY</div>
+          <div class="doc-title">用户旅程 & 转化漏斗</div>
+        </div>
+      </div>
+      <div class="doc-desc">
+        三类用户场景 + Mermaid 全旅程导航图 + 6 步漏斗（DAU→成单 6.7%）+ MVP 北极星指标。
+      </div>
+      <div class="doc-foot">
+        <div class="audience">
+          <span class="tag">运营</span>
+          <span class="tag">数据</span>
+        </div>
+        <span class="open-arrow">打开 →</span>
+      </div>
+    </a>
+
+    <a href="胖乖省钱宝_竞品对照与定位.html" class="doc-card c-compete">
+      <div class="doc-head">
+        <div class="doc-icon">🎯</div>
+        <div class="doc-meta">
+          <div class="doc-num">DOC 4 · POSITIONING</div>
+          <div class="doc-title">竞品对照 & 差异化定位</div>
+        </div>
+      </div>
+      <div class="doc-desc">
+        四象限定位图 + 7 维度功能对照 + 4 大壁垒（技术/信任/场景/生态）+ 6 大风险对冲。
+      </div>
+      <div class="doc-foot">
+        <div class="audience">
+          <span class="tag">战略</span>
+          <span class="tag">BD</span>
+        </div>
+        <span class="open-arrow">打开 →</span>
+      </div>
+    </a>
+
+    <a href="胖乖省钱宝_商业模式画布.html" class="doc-card c-bmc">
+      <div class="doc-head">
+        <div class="doc-icon">📊</div>
+        <div class="doc-meta">
+          <div class="doc-num">DOC 5 · BMC</div>
+          <div class="doc-title">商业模式画布</div>
+        </div>
+      </div>
+      <div class="doc-desc">
+        9 宫格 BMC + 关键经济指标（ARPU ¥3.9 / 毛利 69% / CAC 回本 2.4 月）+ 商业飞轮闭环。
+      </div>
+      <div class="doc-foot">
+        <div class="audience">
+          <span class="tag">老板</span>
+          <span class="tag">CFO</span>
+        </div>
+        <span class="open-arrow">打开 →</span>
+      </div>
+    </a>
+
+    <a href="胖乖省钱宝_3页Pitch提纲.html" class="doc-card c-pitch">
+      <div class="doc-head">
+        <div class="doc-icon">🎤</div>
+        <div class="doc-meta">
+          <div class="doc-num">DOC 6 · PITCH</div>
+          <div class="doc-title">3 页 Pitch Deck 提纲</div>
+        </div>
+      </div>
+      <div class="doc-desc">
+        5 分钟 BP 节奏（90s+120s+90s）：问题/解法 → 市场/模式/壁垒 → 团队/路线/¥1500w 天使轮。含 Speaker Notes。
+      </div>
+      <div class="doc-foot">
+        <div class="audience">
+          <span class="tag">投资人</span>
+          <span class="tag">路演</span>
+        </div>
+        <span class="open-arrow">打开 →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Reading paths by role -->
+  <div class="section-head">
+    <h2>👥 按角色推荐阅读顺序</h2>
+    <div class="desc">不同角色看不同序列，节省时间</div>
+  </div>
+
+  <div class="paths">
+    <div class="path-grid">
+      <div class="path-card">
+        <div class="role"><div class="ico">🎨</div>设计 / 研发</div>
+        <div class="order">
+          <span class="step">DOC 0 PRD</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 1 完整原型</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 2 MVP 原型</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 3 旅程图</span>
+        </div>
+      </div>
+
+      <div class="path-card">
+        <div class="role"><div class="ico">📈</div>运营 / 数据</div>
+        <div class="order">
+          <span class="step">DOC 0 PRD</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 3 旅程 & 漏斗</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 5 BMC</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 2 MVP</span>
+        </div>
+      </div>
+
+      <div class="path-card">
+        <div class="role"><div class="ico">🏛</div>战略 / BD</div>
+        <div class="order">
+          <span class="step">DOC 4 竞品定位</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 5 BMC</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 0 PRD</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 6 Pitch</span>
+        </div>
+      </div>
+
+      <div class="path-card">
+        <div class="role"><div class="ico">💼</div>老板 / 投资人</div>
+        <div class="order">
+          <span class="step">DOC 6 Pitch（5 分钟）</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 5 BMC</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 4 竞品</span>
+          <span class="arrow">→</span>
+          <span class="step">DOC 1 原型 demo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TLDR -->
+  <div class="tldr">
+    <h3>TL;DR · 30 秒讲完</h3>
+    <h2>胖乖省钱宝 = 校园版"AI 跑腿员"</h2>
+    <p>
+      把 <b>OpenClaw（Computer Use）</b>跑在学生本地终端，
+      自动完成<b>领券 / 抢课 / 办卡 / 填表</b>等高频校园场景。
+      关键钩子是 <b>「10 秒办卡」</b>—— 借助加密档案馆 + Agent 代填，把行业 0.8% 的办卡转化率拉到 6.7%（<b>8 倍提升</b>）。
+      MVP 阶段聚焦沧州交院 1 校 1500 人，跑通"外卖一键挖券"单点闭环，
+      跑通后扩展至 100+ 高校，3 年目标 50 万 DAU / 1 亿 GMV。
+    </p>
+  </div>
+
+  <div class="footer">
+    胖乖省钱宝 · Product Package v1.0 · 2026 © Pangguai<br>
+    本总览页可作为分享入口 — 一个链接打包所有方案资料
+  </div>
+
+</div>
+
+</body>
+</html>

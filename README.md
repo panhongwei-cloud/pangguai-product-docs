@@ -1,57 +1,87 @@
-# 胖乖省钱宝 · 产品方案文档库
+# 产品方案库 · Product Portfolio
 
-> 全自动 AI 校园生活服务平台 — OpenClaw Agent 驱动的大学生超级入口
+> 校园生活赛道系列产品方案的统一入口 · 每个项目独立成册，互为生态。
 
 ## 🌐 在线浏览
 
-部署后通过 GitHub Pages 访问：
+**主入口**：
 
 ```
-https://<你的GitHub用户名>.github.io/pangguai-product-docs/
+https://panhongwei-cloud.github.io/pangguai-product-docs/
 ```
 
-打开即是**总览首页**，点击卡片直达任意子文档。
+打开就是产品方案库总览页，点击卡片进入对应项目。
 
 ---
 
-## 📚 文档清单
+## 📚 项目列表
 
-| # | 文件 | 说明 | 适用人群 |
-|---|---|---|---|
-| 0 | [胖乖省钱宝_产品设计方案.md](./胖乖省钱宝_产品设计方案.md) | PRD · 产品愿景 / IP / 架构 / 商业策略 | 全员基础 |
-| 1 | [胖乖省钱宝_交互原型.html](./胖乖省钱宝_交互原型.html) | 6 屏完整高保真原型 | 设计 / 研发 |
-| 2 | [胖乖省钱宝_MVP三屏原型.html](./胖乖省钱宝_MVP三屏原型.html) | Phase 1 冷启动可交付范围 | 研发 / PM |
-| 3 | [胖乖省钱宝_用户旅程图.html](./胖乖省钱宝_用户旅程图.html) | 旅程图 + 转化漏斗 + 北极星指标 | 运营 / 数据 |
-| 4 | [胖乖省钱宝_竞品对照与定位.html](./胖乖省钱宝_竞品对照与定位.html) | 四象限定位 + 7 维对照 + 4 大壁垒 | 战略 / BD |
-| 5 | [胖乖省钱宝_商业模式画布.html](./胖乖省钱宝_商业模式画布.html) | BMC + ARPU / 毛利 / CAC | 老板 / CFO |
-| 6 | [胖乖省钱宝_3页Pitch提纲.html](./胖乖省钱宝_3页Pitch提纲.html) | 5 分钟 BP 含 Speaker Notes | 投资人 / 路演 |
-| ★ | [index.html](./index.html) | 总览首页（即上述 6 份的导航） | — |
+### 🐧 [胖乖省钱宝](./pangguai/) · 大学生 AI 助理（OpenClaw Agent）
+
+> 替学生**省时间 / 省金钱 / 赚零花**。OpenClaw Agent 跨 App 自动领券 / 抢课 / 办卡，办卡转化率 8× 行业基准。
+
+- **阶段**：概念期 · 待启动 MVP
+- **融资**：¥1500w 天使轮
+- **资料**：7 份（PRD / 6 屏原型 / MVP 三屏 / 旅程图 / 竞品定位 / BMC / Pitch）
+- **入口**：[pangguai/](./pangguai/)
+
+### 🐱 [馋猫星球](./chanmao/) · 校园零食楼长创业平台
+
+> 晚上想吃零食？**5 分钟送到床边**。同栋楼大学生楼长直送，美团进不了的最后 100 米。
+
+- **阶段**：已上线运营（v1.0 → v3.0 待评审）
+- **覆盖**：杭州 200+ 宿舍楼
+- **资料**：PRD v3.0 + 飞书秒搭交互原型
+- **入口**：[chanmao/](./chanmao/)
 
 ---
 
-## 🛠 维护方式
+## 🛠 工作流
 
-### 修改某份文档
-直接编辑对应 HTML / MD 文件，然后：
+### 修改某个项目
+直接编辑对应子目录下的 HTML / MD 文件，然后：
 
 ```bash
+cd ~/Documents/pangguai-product-docs
 git add .
-git commit -m "更新某某文档"
+git commit -m "更新 xxx 项目的某某"
 git push
 ```
 
 约 1 分钟后 GitHub Pages 自动重新部署，URL 不变。
 
-### 新增文档
-1. 把新文件放到本目录
-2. 在 `index.html` 的 `card-grid` 区域加一张新卡片
-3. 在本 README 的清单表格里补一行
-4. `git push`
+### 新增项目
+
+1. 在仓库根目录创建子目录，比如 `xxx-project/`
+2. 在子目录下放 `index.html`（项目首页）+ 任意子文档
+3. 编辑顶层 `index.html`，在 `.projects` 区域加一张项目卡片
+4. 在本 README 「项目列表」加一行
+5. `git push`
 
 ---
 
-## 📦 版本
+## 📦 仓库结构
 
-- v1.0 · 2026-05-04 · 初始 7 份方案打包
+```
+pangguai-product-docs/
+├── index.html              ← 顶层产品方案库主页
+├── README.md               ← 本文件
+│
+├── pangguai/               ← 胖乖省钱宝（7 份文档）
+│   ├── index.html
+│   └── 胖乖省钱宝_*.html / md
+│
+└── chanmao/                ← 馋猫星球（PRD + Demo 链接）
+    ├── index.html
+    ├── 馋猫星球_PRD_v3.0.md
+    └── 馋猫星球_PRD_v3.0.docx
+```
 
-© Pangguai 2026
+---
+
+## 📝 版本
+
+- **v1.0** · 2026-05-04 · 初始 7 份胖乖方案打包
+- **v2.0** · 2026-05-04 · 重组为 portfolio 结构，新增馋猫星球项目
+
+© 2026 · maintained by [panhongwei-cloud](https://github.com/panhongwei-cloud)
